@@ -6,6 +6,8 @@
     <title>Kieufarm | Giải pháp nông nghiệp trọn gói</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/h4kiza8v/image/upload/v1795054665/3F892741.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/h4kiza8v/image/upload/v1795054665/3F892741.png">
     <link
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -44,7 +46,7 @@
         font: inherit;
       }
       .wrap {
-        width: min(1200px, calc(100% - 48px));
+        width: min(1250px, calc(100% - 48px));
         margin: auto;
       }
       .eyebrow {
@@ -373,7 +375,7 @@
         background: #fff;
       }
       .solutions-head {
-        display: flex;
+       /* display: flex;*/
         justify-content: space-between;
         align-items: end;
         gap: 30px;
@@ -1283,7 +1285,20 @@
         height: 190px;
         border: 0;
       }
-    
+      /* ===== logokieufarm ===== */
+    .brand img {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-brand img {
+  display: block;
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+}
 /* ===== Dự án tiêu biểu: 2 hàng ảnh chạy ngang ===== */
 .marquee{display:flex;flex-direction:column;gap:18px;width:100vw;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .marquee-row{overflow:hidden}
@@ -1627,13 +1642,94 @@
   min-height: 650px;
   border: 0;
 }
+.formbox-lark {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(2, 112, 43, 0.18);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 55px rgba(18, 65, 34, 0.10),
+    0 5px 16px rgba(18, 65, 34, 0.05);
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+
+/* Dải nhấn màu thương hiệu */
+.formbox-lark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #02702b 0%,
+    #79a94b 65%,
+    #d5b46a 100%
+  );
+  z-index: 2;
+}
+
+.formbox-lark:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 65px rgba(18, 65, 34, 0.15),
+    0 8px 20px rgba(18, 65, 34, 0.07);
+}
+
+.formbox-lark iframe {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .formbox-lark {
+    border-radius: 16px;
+  }
+
+  .formbox-lark iframe {
+    height: 720px;
+  }
+}
+/* CUSTOM SCROLLBAR */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #4b956b #edf2ed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf2ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6ca982, #02702b);
+  border-radius: 20px;
+  border: 2px solid #edf2ed;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d5b46a;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
 </style>
   </head>
   <body>
     <!-- ===== MENU ===== -->
     <header class="topbar">
       <div class="wrap nav">
-        <a class="brand" href="#home">KIEU<span>FARM</span></a>
+        <a class="brand" href="#home"><img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795053805/LOGO_TR%E1%BA%AENG.png" alt="Kieufarm Logo"></a>
         <nav class="navlinks" id="navlinks">
           <a href="#home">TRANG CHỦ</a><a href="#opportunity">CƠ HỘI ĐẦU TƯ</a><a href="#solutions">GIẢI PHÁP</a
           ><a href="#process">QUY TRÌNH</a><a href="#investment">PHƯƠNG ÁN ĐẦU TƯ</a><a href="#output">BAO TIÊU</a
@@ -1671,7 +1767,7 @@
           <div
             class="slide"
             style="
-              background-image: url(&quot;https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=2200&q=85&quot;);
+              background-image: url(&quot;https://res.cloudinary.com/h4kiza8v/image/upload/v1795053256/vat-tu-nong-nghiep-kieufarm.jpg?auto=format&fit=crop&w=2200&q=85&quot;);
             "
           ></div>
           <div
@@ -1703,7 +1799,7 @@
             <button type="button" aria-label="Slide 4" aria-current="false"></button>
           </div>
           <div class="hero-index"><strong id="slideNo">01</strong> / 04</div>
-          <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+          <div class="scroll-note">CUỘN XUỐNG ĐỂ XEM THÊM ↓</div>
         </div>
       </section>
       <!-- ===== 2. CƠ HỘI ĐẦU TƯ ===== -->
@@ -1980,19 +2076,19 @@
             <div class="marquee-row">
               <div class="marquee-track reverse" style="--speed: 50s">
               <figure class="m-card">
-                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=80" alt="Nhà màng trồng dưa" loading="lazy" />
+                <img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795055299/DSCF7235.jpg?auto=format&fit=crop&w=800&q=80" alt="Nhà màng trồng dưa" loading="lazy" />
                 <figcaption><b>Nhà màng trồng dưa</b><small>Ảnh minh họa</small></figcaption>
               </figure>
               <figure class="m-card">
-                <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=800&q=80" alt="Khu sản xuất" loading="lazy" />
+                <img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795055062/DJI_0500.jpg?auto=format&fit=crop&w=800&q=80" alt="Khu sản xuất" loading="lazy" />
                 <figcaption><b>Khu sản xuất</b><small>Ảnh minh họa</small></figcaption>
               </figure>
               <figure class="m-card">
-                <img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a5b7b?auto=format&fit=crop&w=800&q=80" alt="Canh tác dưa lưới" loading="lazy" />
+                <img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795055099/_DSC6541.jpg?auto=format&fit=crop&w=800&q=80" alt="Canh tác dưa lưới" loading="lazy" />
                 <figcaption><b>Canh tác dưa lưới</b><small>Ảnh minh họa</small></figcaption>
               </figure>
               <figure class="m-card">
-                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Vườn dưa" loading="lazy" />
+                <img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795055290/DSCF7215.jpg?auto=format&fit=crop&w=800&q=80" alt="Vườn dưa" loading="lazy" />
                 <figcaption><b>Vườn dưa</b><small>Ảnh minh họa</small></figcaption>
               </figure>
               </div>
@@ -2087,37 +2183,17 @@
               <div><span>ĐỊA CHỈ</span><b>21/8 Đường số 25, Hiệp Bình, TP. Hồ Chí Minh</b></div>
             </div>
           </div>
-          <form class="formbox reveal" onsubmit="submitLead(event)">
-            <h3>Đăng ký tư vấn</h3>
-            <p>Thông tin của anh/chị sẽ được Kieufarm tiếp nhận.</p>
-            <div class="formgrid">
-              <div class="field"><label>HỌ VÀ TÊN *</label><input required placeholder="Nhập họ tên" /></div>
-              <div class="field">
-                <label>SỐ ĐIỆN THOẠI *</label><input required type="tel" placeholder="Nhập số điện thoại" />
-              </div>
-              <div class="field"><label>TỈNH / THÀNH PHỐ</label><input placeholder="Khu vực dự kiến" /></div>
-              <div class="field">
-                <label>NHU CẦU QUAN TÂM</label
-                ><select>
-                  <option>Chọn dịch vụ</option>
-                  <option>Thi công nhà màng</option>
-                  <option>Hệ thống tưới</option>
-                  <option>Vật tư nông nghiệp</option>
-                  <option>Tư vấn kỹ thuật</option>
-                  <option>Hợp tác thu mua</option>
-                  <option>Phương án đầu tư trọn gói</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label>THÔNG TIN BỔ SUNG</label
-                ><textarea placeholder="Diện tích đất, quy mô dự kiến hoặc nội dung cần tư vấn..."></textarea>
-              </div>
-            </div>
-            <button class="btn" type="submit">GỬI YÊU CẦU TƯ VẤN ↗</button
-            ><small style="display: block; color: #8b968d; font-size: 11px; margin-top: 12px"
-              >* Bản demo giao diện: cần kết nối form với email/CRM trước khi vận hành thực tế.</small
-            >
-          </form>
+         <div class="formbox formbox-lark reveal">
+  <iframe
+    src="https://esgfi435e9jx.sg.larksuite.com/share/base/form/shrlgJpofridPnDzbegSYRiPdAh"
+    title="Form đăng ký tư vấn Kieufarm"
+    width="100%"
+    height="620"
+    frameborder="0"
+    loading="lazy"
+    allow="clipboard-read; clipboard-write">
+  </iframe>
+</div>
         </div>
       </section>
     </main>
@@ -2126,13 +2202,13 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="footer-brand" href="#home">KIEU<span>FARM</span></a>
+            <a class="footer-brand" href="#home"><img src="https://res.cloudinary.com/h4kiza8v/image/upload/v1795053805/LOGO_TR%E1%BA%AENG.png" style="width:250px; height:auto; object-fit:contain" alt="Kieufarm Logo"></a>
             <p>
               Đồng hành cùng nhà nông trên hành trình phát triển mô hình nông nghiệp công nghệ cao – từ hạ tầng sản xuất
               đến kỹ thuật và kết nối đầu ra.
             </p>
             <div class="footer-map">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4382.672828125772!2d106.69643607547556!3d10.858283557677666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175283e0c245aab%3A0xc9dcdb48ae65a99c!2zMjcgxJAuIFbDtSBUaOG7iyBMaeG7hXUsIEtodSBQaOG7kSA0LCBBbiBQaMO6IMSQw7RuZywgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e1!3m2!1svi!2s!4v1794988141560!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4382.672828125772!2d106.69643607547556!3d10.858283557677666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175283e0c245aab%3A0xc9dcdb48ae65a99c!2zMjcgxJAuIFbDtSBUaOG7iyBMaeG7hXUsIEtodSBQaOG7kSA0LCBBbiBQaMO6IMSQw7RuZywgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e1!3m2!1svi!2s!4v1794988141560!5m2!1svi!2s" width="600" height="450" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           </div>
           <div>
