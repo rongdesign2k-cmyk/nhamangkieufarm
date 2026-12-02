@@ -2094,6 +2094,188 @@ margin-bottom: 0;
     transform: scale(1.12) rotate(-5deg);
 }
 
+/* =========================================
+   KIEUFARM INVESTMENT REPORT - PREMIUM MOTION
+   ========================================= */
+
+#kf-investment-report {
+  --kf-motion-duration: 700ms;
+  --kf-motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Trạng thái ban đầu */
+#kf-investment-report .kf-ir-heading,
+#kf-investment-report .kf-ir-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--kf-motion-duration) var(--kf-motion-ease),
+    transform var(--kf-motion-duration) var(--kf-motion-ease);
+  will-change: opacity, transform;
+}
+
+/* Khi xuất hiện trong màn hình */
+#kf-investment-report .kf-ir-heading.kf-motion-visible,
+#kf-investment-report .kf-ir-block.kf-motion-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tiêu đề chính */
+#kf-investment-report .kf-ir-heading h2 {
+  transition:
+    letter-spacing 800ms var(--kf-motion-ease),
+    text-shadow 800ms var(--kf-motion-ease);
+}
+
+#kf-investment-report .kf-ir-heading.kf-motion-visible h2 {
+  letter-spacing: -.025em;
+  text-shadow: 0 5px 18px rgba(0, 77, 52, .10);
+}
+
+/* Số thứ tự 01 - 02 - 03 */
+#kf-investment-report .kf-ir-number {
+  transition:
+    transform 650ms var(--kf-motion-ease),
+    box-shadow 650ms var(--kf-motion-ease);
+}
+
+#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-number {
+  transform: scale(1);
+  box-shadow: 0 5px 16px rgba(0, 77, 52, .14);
+}
+
+/* Bảng dữ liệu */
+#kf-investment-report .kf-ir-table-wrap {
+  transition:
+    box-shadow 700ms var(--kf-motion-ease),
+    border-color 700ms var(--kf-motion-ease);
+}
+
+#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-table-wrap {
+  box-shadow: 0 8px 26px rgba(0, 77, 52, .07);
+}
+
+/* Các hàng bảng xuất hiện lần lượt */
+#kf-investment-report .kf-ir-table tbody tr {
+  transition:
+    opacity 550ms var(--kf-motion-ease),
+    transform 550ms var(--kf-motion-ease);
+}
+
+#kf-investment-report .kf-ir-block:not(.kf-motion-visible)
+.kf-ir-table tbody tr {
+  opacity: 0;
+  transform: translateY(9px);
+}
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr:nth-child(2) { transition-delay: 70ms; }
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr:nth-child(3) { transition-delay: 120ms; }
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr:nth-child(4) { transition-delay: 170ms; }
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr:nth-child(5) { transition-delay: 220ms; }
+
+#kf-investment-report .kf-ir-block.kf-motion-visible
+.kf-ir-table tbody tr:nth-child(6) { transition-delay: 270ms; }
+
+/* Thanh tổng vốn */
+#kf-investment-report .kf-ir-total {
+  transition:
+    transform 700ms var(--kf-motion-ease),
+    box-shadow 700ms var(--kf-motion-ease);
+}
+
+#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-total {
+  box-shadow:
+    0 12px 30px rgba(0, 77, 52, .20),
+    0 3px 8px rgba(0, 0, 0, .08);
+}
+
+/* Ba gói đầu tư */
+#kf-investment-report .kf-ir-total-item {
+  transition:
+    transform 450ms var(--kf-motion-ease),
+    background 450ms ease;
+}
+
+#kf-investment-report .kf-ir-total-item:hover {
+  transform: translateY(-4px);
+}
+
+/* Ba thẻ tài chính */
+#kf-investment-report .kf-ir-finance-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 650ms var(--kf-motion-ease),
+    transform 650ms var(--kf-motion-ease),
+    box-shadow 350ms ease;
+}
+
+#kf-investment-report .kf-ir-finance.kf-motion-visible
+.kf-ir-finance-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#kf-investment-report .kf-ir-finance.kf-motion-visible
+.kf-ir-finance-card:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+#kf-investment-report .kf-ir-finance.kf-motion-visible
+.kf-ir-finance-card:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+#kf-investment-report .kf-ir-finance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 77, 52, .12);
+}
+
+/* Nút xem thêm */
+#kf-investment-report .kf-ir-toggle {
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+#kf-investment-report .kf-ir-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 77, 52, .20);
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  #kf-investment-report *,
+  #kf-investment-report *::before,
+  #kf-investment-report *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #kf-investment-report .kf-ir-heading,
+  #kf-investment-report .kf-ir-block,
+  #kf-investment-report .kf-ir-finance-card,
+  #kf-investment-report .kf-ir-table tbody tr {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* ===== HERO: chuyển ảnh + nội dung đồng bộ, có nhịp điệu ===== */
 .kf-page .slide {
   will-change: opacity, transform, clip-path;
@@ -4173,6 +4355,59 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
     }
   });
 })();
+	
+/* =========================================
+   KIEUFARM INVESTMENT REPORT - SCROLL MOTION
+   ========================================= */
+
+(function () {
+  var root = document.getElementById('kf-investment-report');
+
+  if (!root || root.dataset.motionReady === 'true') return;
+
+  root.dataset.motionReady = 'true';
+
+  var targets = root.querySelectorAll(
+    '.kf-ir-heading, .kf-ir-block'
+  );
+
+  /* Trình duyệt không hỗ trợ IntersectionObserver */
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function (el) {
+      el.classList.add('kf-motion-visible');
+    });
+    return;
+  }
+
+  /* Người dùng chọn giảm chuyển động */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(function (el) {
+      el.classList.add('kf-motion-visible');
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('kf-motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: '0px 0px -45px 0px'
+    }
+  );
+
+  targets.forEach(function (el) {
+    observer.observe(el);
+  });
+
+})();
+
 </script>
 </div> 
 <!-- KIEUFARM AI CHATBOT TEST -->
