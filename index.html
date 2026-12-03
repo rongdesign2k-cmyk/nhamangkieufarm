@@ -1416,11 +1416,10 @@ html{scroll-behavior:smooth}
 }
 
 #kf-investment-report .kf-ir-heading h2 {
-  color: var(--kf-green);
-  font-size: clamp(24px, 3vw, 36px);
-  line-height: 1.25;
-  font-weight: 800;
-  margin: 0 0 10px;
+ font: 800 clamp(32px, 4vw, 54px) / 1.13 "Be Vietnam Pro", sans-serif;
+    letter-spacing: -0.03em;
+    margin: 14px 0;
+color: #02702b;
 }
 
 #kf-investment-report .kf-ir-heading p {
@@ -1763,7 +1762,20 @@ margin-bottom: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
 }
+/* Căn giữa nội dung 3 box Hiệu quả tài chính */
+#kf-investment-report .kf-ir-finance-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
+#kf-investment-report .kf-ir-finance-card > * {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
 #kf-investment-report .kf-ir-finance-card {
   min-width: 0;
   padding: 22px 18px;
@@ -2094,187 +2106,61 @@ margin-bottom: 0;
     transform: scale(1.12) rotate(-5deg);
 }
 
-/* =========================================
-   KIEUFARM INVESTMENT REPORT - PREMIUM MOTION
-   ========================================= */
+/* KIEUFARM - MOTION FIX */
 
-#kf-investment-report {
-  --kf-motion-duration: 700ms;
-  --kf-motion-ease: cubic-bezier(.22, 1, .36, 1);
-}
-
-/* Trạng thái ban đầu */
 #kf-investment-report .kf-ir-heading,
-#kf-investment-report .kf-ir-block {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity var(--kf-motion-duration) var(--kf-motion-ease),
-    transform var(--kf-motion-duration) var(--kf-motion-ease);
-  will-change: opacity, transform;
-}
-
-/* Khi xuất hiện trong màn hình */
-#kf-investment-report .kf-ir-heading.kf-motion-visible,
-#kf-investment-report .kf-ir-block.kf-motion-visible {
+#kf-investment-report .kf-ir-section-title,
+#kf-investment-report .kf-ir-table-wrap,
+#kf-investment-report .kf-ir-total,
+#kf-investment-report .kf-ir-finance-card,
+#kf-investment-report .kf-ir-footer {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Tiêu đề chính */
-#kf-investment-report .kf-ir-heading h2 {
-  transition:
-    letter-spacing 800ms var(--kf-motion-ease),
-    text-shadow 800ms var(--kf-motion-ease);
-}
-
-#kf-investment-report .kf-ir-heading.kf-motion-visible h2 {
-  letter-spacing: -.025em;
-  text-shadow: 0 5px 18px rgba(0, 77, 52, .10);
-}
-
-/* Số thứ tự 01 - 02 - 03 */
-#kf-investment-report .kf-ir-number {
-  transition:
-    transform 650ms var(--kf-motion-ease),
-    box-shadow 650ms var(--kf-motion-ease);
-}
-
-#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-number {
-  transform: scale(1);
-  box-shadow: 0 5px 16px rgba(0, 77, 52, .14);
-}
-
-/* Bảng dữ liệu */
-#kf-investment-report .kf-ir-table-wrap {
-  transition:
-    box-shadow 700ms var(--kf-motion-ease),
-    border-color 700ms var(--kf-motion-ease);
-}
-
-#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-table-wrap {
-  box-shadow: 0 8px 26px rgba(0, 77, 52, .07);
-}
-
-/* Các hàng bảng xuất hiện lần lượt */
-#kf-investment-report .kf-ir-table tbody tr {
-  transition:
-    opacity 550ms var(--kf-motion-ease),
-    transform 550ms var(--kf-motion-ease);
-}
-
-#kf-investment-report .kf-ir-block:not(.kf-motion-visible)
-.kf-ir-table tbody tr {
-  opacity: 0;
-  transform: translateY(9px);
-}
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr:nth-child(2) { transition-delay: 70ms; }
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr:nth-child(3) { transition-delay: 120ms; }
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr:nth-child(4) { transition-delay: 170ms; }
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr:nth-child(5) { transition-delay: 220ms; }
-
-#kf-investment-report .kf-ir-block.kf-motion-visible
-.kf-ir-table tbody tr:nth-child(6) { transition-delay: 270ms; }
-
-/* Thanh tổng vốn */
-#kf-investment-report .kf-ir-total {
-  transition:
-    transform 700ms var(--kf-motion-ease),
-    box-shadow 700ms var(--kf-motion-ease);
-}
-
-#kf-investment-report .kf-ir-block.kf-motion-visible .kf-ir-total {
-  box-shadow:
-    0 12px 30px rgba(0, 77, 52, .20),
-    0 3px 8px rgba(0, 0, 0, .08);
-}
-
-/* Ba gói đầu tư */
-#kf-investment-report .kf-ir-total-item {
-  transition:
-    transform 450ms var(--kf-motion-ease),
-    background 450ms ease;
-}
-
-#kf-investment-report .kf-ir-total-item:hover {
-  transform: translateY(-4px);
-}
-
-/* Ba thẻ tài chính */
-#kf-investment-report .kf-ir-finance-card {
+/* Trạng thái chờ */
+#kf-investment-report .kf-motion-item {
   opacity: 0;
   transform: translateY(22px);
   transition:
-    opacity 650ms var(--kf-motion-ease),
-    transform 650ms var(--kf-motion-ease),
-    box-shadow 350ms ease;
+    opacity .7s cubic-bezier(.22,1,.36,1),
+    transform .7s cubic-bezier(.22,1,.36,1);
 }
 
-#kf-investment-report .kf-ir-finance.kf-motion-visible
-.kf-ir-finance-card {
+/* Khi vào vùng nhìn thấy */
+#kf-investment-report .kf-motion-item.kf-motion-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-#kf-investment-report .kf-ir-finance.kf-motion-visible
-.kf-ir-finance-card:nth-child(2) {
-  transition-delay: 120ms;
+/* Bảng xuất hiện mềm */
+#kf-investment-report .kf-ir-table-wrap.kf-motion-item {
+  transition-delay: 100ms;
 }
 
-#kf-investment-report .kf-ir-finance.kf-motion-visible
-.kf-ir-finance-card:nth-child(3) {
-  transition-delay: 240ms;
+/* Thanh tổng đầu tư */
+#kf-investment-report .kf-ir-total.kf-motion-item {
+  transition-delay: 160ms;
 }
 
-#kf-investment-report .kf-ir-finance-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0, 77, 52, .12);
+/* Ba thẻ tài chính */
+#kf-investment-report .kf-ir-finance-card:nth-child(2) {
+  transition-delay: 100ms;
 }
 
-/* Nút xem thêm */
-#kf-investment-report .kf-ir-toggle {
-  transition:
-    transform 300ms ease,
-    box-shadow 300ms ease;
+#kf-investment-report .kf-ir-finance-card:nth-child(3) {
+  transition-delay: 200ms;
 }
 
-#kf-investment-report .kf-ir-toggle:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0, 77, 52, .20);
-}
-
-/* Tôn trọng cài đặt giảm chuyển động */
+/* Tương thích giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-  #kf-investment-report *,
-  #kf-investment-report *::before,
-  #kf-investment-report *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  #kf-investment-report .kf-ir-heading,
-  #kf-investment-report .kf-ir-block,
-  #kf-investment-report .kf-ir-finance-card,
-  #kf-investment-report .kf-ir-table tbody tr {
+  #kf-investment-report .kf-motion-item {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 }
+
 
 /* ===== HERO: chuyển ảnh + nội dung đồng bộ, có nhịp điệu ===== */
 .kf-page .slide {
@@ -3284,6 +3170,53 @@ width: 100vw;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
+
+/* =====================================
+   KIEUFARM - CUSTOM SCROLLBAR
+===================================== */
+
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #F0F5F1;
+  border-left: 1px solid rgba(0, 77, 52, 0.06);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #26845F 0%,
+    #004D34 100%
+  );
+  border: 2px solid #F0F5F1;
+  border-radius: 20px;
+  min-height: 50px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #36A477 0%,
+    #006B48 100%
+  );
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #176B4C #F0F5F1;
+}
+
+/* Mobile: giữ thanh cuộn gọn, không can thiệp thao tác vuốt */
+@media (max-width: 768px) {
+  html {
+    scrollbar-width: thin;
+  }
+}
+
 </style>
 <div class="kf-page">
     <main>
@@ -3320,11 +3253,17 @@ width: 100vw;
             <div class="hero-kicker" id="heroKicker">KIEUFARM · HỆ SINH THÁI NÔNG NGHIỆP</div>
             <h1 id="heroTitle">SẢN XUẤT DƯA LƯỚI <em>TRỌN GÓI</em></h1>
             <p id="heroText">
-              Từ hạ tầng nhà màng, vật tư đầu vào đến kỹ thuật canh tác và kết nối đầu ra – Kieufarm đồng hành cùng nhà
-              đầu tư xây dựng mô hình sản xuất bài bản.
+              Từ nhà màng, vật tư đến kỹ thuật canh tác và đầu ra. Kieufarm đồng hành cùng nhà đầu tư xây dựng mô hình sản xuất bài bản.
             </p>
             <div class="hero-ctas">
-              <a class="btn" href="#opportunity">KHÁM PHÁ GIẢI PHÁP ↗</a
+              <a class="btn" href="#opportunity">KHÁM PHÁ GIẢI PHÁP  <svg xmlns="http://www.w3.org/2000/svg"
+       width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7"/>
+    <path d="M7 7h10v10"/>
+  </svg></a
               ><button class="btn outline" onclick="openModal()">NHẬN TƯ VẤN</button>
             </div>
           </div>
@@ -3356,26 +3295,42 @@ width: 100vw;
             <div class="eyebrow">CƠ HỘI ĐẦU TƯ</div>
             <h2 class="kf-typewriter">Bạn có đất và nguồn vốn – nhưng cần một phương án sản xuất bài bản?</h2>
             <p>
-              Đầu tư nông nghiệp không chỉ cần đất và vốn. Một trang trại thương mại cần hạ tầng phù hợp, nguồn cung đầu
-              vào, kỹ thuật canh tác, nhân lực vận hành và kế hoạch tiêu thụ sản phẩm.
+              Để vận hành trang trại hiệu quả, cần đồng bộ hạ tầng, vật tư, kỹ thuật và đầu ra.
             </p>
             <div class="need-list">
               <div class="need">
-                <span class="need-no">01</span><span class="need-icon">⌂</span>
+                <span class="need-no">01</span><span class="need-icon">  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"
+       viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <path d="M7 20h10"/>
+    <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+    <path d="M9.5 9.4C7.8 8.5 7 7 7 5.5A3.5 3.5 0 0 1 10.5 2c1.8 0 3.5 1.2 4.5 3"/>
+    <path d="M14 10c1.2-2 3-3 5-3a3 3 0 0 1 0 6c-2 0-3.5-1-5-3Z"/>
+  </svg></span>
                 <div>
                   <h3>Có đất nông nghiệp</h3>
                   <p>Bạn muốn khai thác quỹ đất hiệu quả hơn.</p>
                 </div>
               </div>
               <div class="need">
-                <span class="need-no">02</span><span class="need-icon">↗</span>
+                <span class="need-no">02</span><span class="need-icon">  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="15" rx="2"/>
+    <path d="M3 9h18"/>
+    <path d="M16 14h2"/>
+    <path d="M7 5V3h10v2"/>
+  </svg></span>
                 <div>
                   <h3>Có vốn đầu tư</h3>
                   <p>Bạn đang tìm mô hình sản xuất có phương án rõ ràng.</p>
                 </div>
               </div>
               <div class="need">
-                <span class="need-no">03</span><span class="need-icon">✳</span>
+                <span class="need-no">03</span><span class="need-icon"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m2 10 10-5 10 5-10 5-10-5Z"/>
+    <path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/>
+    <path d="M22 10v6"/>
+  </svg></span>
                 <div>
                   <h3>Thiếu kinh nghiệm</h3>
                   <p>Bạn cần đối tác đồng hành về kỹ thuật và vận hành.</p>
@@ -3394,7 +3349,14 @@ width: 100vw;
               <h2>Một hệ sinh thái.<br />Một quy trình đồng hành.</h2>
               <p>Tập trung đúng những yếu tố cốt lõi để xây dựng và vận hành mô hình nông nghiệp thương mại.</p>
             </div>
-            <a class="btn" href="#contact">TRAO ĐỔI CÙNG CHUYÊN GIA ↗</a>
+            <a class="btn" href="#contact">TRAO ĐỔI CÙNG CHUYÊN GIA  <svg xmlns="http://www.w3.org/2000/svg"
+       width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7"/>
+    <path d="M7 7h10v10"/>
+  </svg></a>
           </div>
           <div class="solutions-grid">
             <article class="solution reveal">
@@ -3405,7 +3367,7 @@ width: 100vw;
               <div class="solution-content">
                 <span class="solution-num">01 / HẠ TẦNG</span>
                 <h3>Thi công nhà màng</h3>
-                <p>Nhà màng 1 mái lấy gió, hệ lắp ghép; tư vấn hạng mục theo nhu cầu.</p>
+                <p>Thiết kế, thi công theo điều kiện thực tế.</p>
                 <span class="solution-tag">NHÀ MÀNG SẢN XUẤT</span>
               </div>
             </article>
@@ -3417,7 +3379,7 @@ width: 100vw;
               <div class="solution-content">
                 <span class="solution-num">02 / ĐẦU VÀO</span>
                 <h3>Cung cấp vật tư sản xuất</h3>
-                <p>Hạt giống, phân bón, thuốc bảo vệ thực vật và vật tư phục vụ canh tác.</p>
+                <p>Giống, phân bón, thuốc và vật tư,...</p>
                 <span class="solution-tag">VẬT TƯ NÔNG NGHIỆP</span>
               </div>
             </article>
@@ -3429,7 +3391,7 @@ width: 100vw;
               <div class="solution-content">
                 <span class="solution-num">03 / CHUYÊN MÔN</span>
                 <h3>Đồng hành kỹ thuật</h3>
-                <p>Hướng dẫn quy trình, theo dõi sinh trưởng và tư vấn xử lý vấn đề phát sinh.</p>
+                <p>Đồng hành trong quá trình sản xuất.</p>
                 <span class="solution-tag">BÀN GIAO KỸ THUẬT</span>
               </div>
             </article>
@@ -3441,7 +3403,7 @@ width: 100vw;
               <div class="solution-content">
                 <span class="solution-num">04 / ĐẦU RA</span>
                 <h3>Hợp đồng thu mua</h3>
-                <p>Thỏa thuận giá, tiêu chuẩn chất lượng, quy cách và điều kiện giao nhận.</p>
+                <p>Bao tiêu đầu ra bằng hợp đồng.</p>
                 <span class="solution-tag">BAO TIÊU ĐẦU RA</span>
               </div>
             </article>
@@ -3501,8 +3463,7 @@ width: 100vw;
             <div class="eyebrow">PHƯƠNG ÁN ĐẦU TƯ</div>
             <h2>Thiết kế phương án theo điều kiện thực tế.</h2>
             <p>
-              Mỗi khu đất và mục tiêu sản xuất có đặc điểm riêng. Kieufarm cùng nhà đầu tư rà soát các hạng mục cần
-              thiết để hình thành phương án triển khai phù hợp, rõ phạm vi và chi phí.
+             Kieufarm xây dựng phương án phù hợp với diện tích, ngân sách và mục tiêu sản xuất.
             </p>
             <div class="invest-items">
               <div class="invest-item"><b>Hạ tầng sản xuất</b><span>Nhà màng, hệ thống tưới, khu phụ trợ.</span></div>
@@ -3514,7 +3475,14 @@ width: 100vw;
                 <b>Kế hoạch tiêu thụ</b><span>Tiêu chuẩn sản phẩm và điều khoản thu mua.</span>
               </div>
             </div>
-            <a class="btn" style="margin-top: 28px" href="#contact">YÊU CẦU TƯ VẤN PHƯƠNG ÁN ↗</a>
+            <a class="btn" style="margin-top: 28px" href="#contact">YÊU CẦU TƯ VẤN PHƯƠNG ÁN  <svg xmlns="http://www.w3.org/2000/svg"
+       width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7"/>
+    <path d="M7 7h10v10"/>
+  </svg></a>
           </div>
         </div>
       </section>
@@ -3525,8 +3493,7 @@ width: 100vw;
             <div class="eyebrow" style="color: #e3ca8b">BAO TIÊU ĐẦU RA</div>
             <h2>Đầu ra sản phẩm được thỏa thuận bằng hợp đồng.</h2>
             <p>
-              Đầu ra là một phần quan trọng trong kế hoạch sản xuất. Kieufarm trao đổi và thống nhất điều kiện thu mua
-              với đối tác trước khi triển khai, giúp hai bên chủ động về tiêu chuẩn, sản lượng và kế hoạch giao nhận.
+             Thống nhất điều kiện thu mua trước khi triển khai, giúp nhà vườn chủ động kế hoạch sản xuất.
             </p>
             <a class="btn" href="#contact">TRAO ĐỔI CHÍNH SÁCH THU MUA ↗</a>
           </div>
@@ -3543,7 +3510,7 @@ width: 100vw;
         <div class="wrap">
           <div class="section-head reveal">
             <div class="eyebrow">NĂNG LỰC SẢN XUẤT</div>
-            <h2>Từ vật tư đến hệ thống sản xuất thực tế.</h2>
+            <h2>Năng lực từ thực tế triển khai.</h2>
             <p>
               Năng lực triển khai được thể hiện qua hạ tầng, hoạt động cung ứng và quy trình sản xuất tại trang trại.
             </p>
@@ -3556,7 +3523,7 @@ width: 100vw;
               />
               <div class="capacity-caption">
                 <h3>ĐỘI NGŨ CHUYÊN MÔN</h3>
-                <p>Nhân sự kỹ thuật có chuyên môn, kinh nghiệm thực tiễn trong lĩnh vực nhà màng và canh tác công nghệ cao.</p>
+                <p>Kinh nghiệm về nhà màng và canh tác công nghệ cao.</p>
               </div>
             </div>
             <div class="capacity-side">
@@ -3567,7 +3534,7 @@ width: 100vw;
                 />
                 <div class="capacity-caption">
                   <h3>CUNG ỨNG VẬT TƯ</h3>
-                  <p>Chủ động nguồn vật tư, thiết bị nông nghiệp chất lượng, đáp ứng đồng bộ nhu cầu thi công và vận hành trang trại.</p>
+                  <p>Thiết bị và vật tư phục vụ sản xuất.</p>
                 </div>
 				   </div>
               <div class="capacity-card" style="--d: 0.36s">
@@ -3577,7 +3544,7 @@ width: 100vw;
                 />
                 <div class="capacity-caption">
                   <h3>SẴN SÀNG VẬN HÀNH</h3>
-                  <p>Hoàn thiện hệ thống, chuyển giao quy trình và hỗ trợ kỹ thuật, giúp trang trại nhanh chóng đi vào hoạt động ổn định.</p>
+                  <p>Chuyển giao quy trình và đồng hành kỹ thuật.</p>
                 </div>
               </div>
             </div>
@@ -3590,13 +3557,15 @@ width: 100vw;
 
     <!-- TIÊU ĐỀ -->
     <div class="kf-ir-heading">
-      <h2>DỰ TOÁN ĐẦU TƯ & HIỆU QUẢ SẢN XUẤT</h2>
+      <h2>Dự toán đầu tư & hiệu quả sản xuất</h2>
       <div class="kf-ir-scale">
-  <svg viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="2">
-    <rect x="3" y="3" width="18" height="18" rx="3"/>
-    <path d="M8 16V8h8v8M8 12h8"/>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+  <path d="M21.3 8.7 15.3 2.7a2.4 2.4 0 0 0-3.4 0l-9.2 9.2a2.4 2.4 0 0 0 0 3.4l6 6a2.4 2.4 0 0 0 3.4 0l9.2-9.2a2.4 2.4 0 0 0 0-3.4Z"/>
+  <path d="m7.5 10.5 2 2m1-5 2 2m1-5 2 2m-1 9 2 2"/>
+</svg>
   <span>ÁP DỤNG CHO DIỆN TÍCH TỪ 3.000 m² TRỞ LÊN</span>
 </div>
     </div>
@@ -3747,15 +3716,15 @@ width: 100vw;
         <div class="kf-ir-total-grid">
           <div class="kf-ir-total-item">
             <span>GÓI 01 · TIẾT KIỆM</span>
-            <strong>Đang tính nè VNĐ</strong>
+            <strong>Đang cập nhật...</strong>
           </div>
           <div class="kf-ir-total-item">
             <span>GÓI 02 · TIÊU CHUẨN</span>
-            <strong> VNĐ</strong>
+            <strong>Đang cập nhật...</strong>
           </div>
           <div class="kf-ir-total-item">
             <span>GÓI 03 · NÂNG CAO</span>
-            <strong>... VNĐ</strong>
+            <strong>Đang cập nhật...</strong>
           </div>
         </div>
       </div>
@@ -3784,27 +3753,27 @@ width: 100vw;
           <tbody>
             <tr>
               <td><span class="kf-ir-grade">L1</span></td>
-              <td>... kg</td>
-              <td>... VNĐ</td>
-              <td>... VNĐ</td>
+              <td>Đang cập nhật... kg</td>
+              <td>Đang cập nhật... VNĐ</td>
+              <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr>
               <td><span class="kf-ir-grade">L2</span></td>
-              <td>... kg</td>
-              <td>... VNĐ</td>
-              <td>... VNĐ</td>
+              <td>Đang cập nhật.... kg</td>
+              <td>Đang cập nhật... VNĐ</td>
+              <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr>
               <td><span class="kf-ir-grade">L3</span></td>
-              <td>... kg</td>
-              <td>... VNĐ</td>
-              <td>... VNĐ</td>
+              <td>Đang cập nhật... kg</td>
+              <td>Đang cập nhật... VNĐ</td>
+              <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr class="kf-ir-yield-total">
               <td>TỔNG CỘNG</td>
-              <td>... kg</td>
+              <td>Đang cập nhật... kg</td>
               <td>—</td>
-              <td>234.000.000 VNĐ</td>
+              <td>Đang cập nhật...</td>
             </tr>
           </tbody>
         </table>
@@ -3834,7 +3803,7 @@ width: 100vw;
             </svg>
           </div>
           <span>DOANH THU</span>
-          <strong>234 <small>Triệu VNĐ</small></strong>
+          <strong>Đang cập nhật... <small>Triệu VNĐ</small></strong>
           <p>Tổng giá trị sản lượng thu hoạch</p>
         </div>
 
@@ -3848,7 +3817,7 @@ width: 100vw;
             </svg>
           </div>
           <span>CHI PHÍ ĐẦU TƯ</span>
-          <strong>... <small>Triệu VNĐ</small></strong>
+          <strong>Đang cập nhật... <small>Triệu VNĐ</small></strong>
           <p>Tổng chi phí được tính trong kỳ</p>
         </div>
 
@@ -3863,7 +3832,7 @@ width: 100vw;
             </svg>
           </div>
           <span>LỢI NHUẬN</span>
-          <strong>... <small>Triệu VNĐ</small></strong>
+          <strong>Đang cập nhật... <small>Triệu VNĐ</small></strong>
           <p>Doanh thu sau khi trừ chi phí</p>
         </div>
 
@@ -4355,61 +4324,152 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
     }
   });
 })();
-	
-/* =========================================
-   KIEUFARM INVESTMENT REPORT - SCROLL MOTION
-   ========================================= */
 
 (function () {
   var root = document.getElementById('kf-investment-report');
-
   if (!root || root.dataset.motionReady === 'true') return;
 
   root.dataset.motionReady = 'true';
 
-  var targets = root.querySelectorAll(
-    '.kf-ir-heading, .kf-ir-block'
-  );
+  var selectors = [
+    '.kf-ir-section-title',
+    '.kf-ir-table-wrap',
+    '.kf-ir-total',
+    '.kf-ir-finance-card',
+    '.kf-ir-footer'
+  ];
 
-  /* Trình duyệt không hỗ trợ IntersectionObserver */
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach(function (el) {
-      el.classList.add('kf-motion-visible');
+  var items = [];
+
+  selectors.forEach(function (selector) {
+    root.querySelectorAll(selector).forEach(function (el) {
+      if (!items.includes(el)) items.push(el);
     });
-    return;
-  }
-
-  /* Người dùng chọn giảm chuyển động */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    targets.forEach(function (el) {
-      el.classList.add('kf-motion-visible');
-    });
-    return;
-  }
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('kf-motion-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: '0px 0px -45px 0px'
-    }
-  );
-
-  targets.forEach(function (el) {
-    observer.observe(el);
   });
 
-})();
+  if (
+    !('IntersectionObserver' in window) ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    items.forEach(function (el) {
+      el.classList.add('kf-motion-visible');
+    });
+    return;
+  }
 
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('kf-motion-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  items.forEach(function (el) {
+    el.classList.add('kf-motion-item');
+    observer.observe(el);
+  });
+})();
 </script>
-</div> 
+
+<!-- =========================================
+     KIEUFARM - FLOATING BOTANICAL EFFECT
+     Hiệu ứng lá và quả dưa lưới chuyển động
+========================================= -->
+
+<div id="kf-floating-effects" aria-hidden="true"></div>
+
+<style>
+/* ===== 1. KHUNG HIỆU ỨNG ===== */
+#kf-floating-effects {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+  isolation: isolate;
+}
+
+/* ===== 2. TỪNG HÌNH ẢNH ===== */
+#kf-floating-effects .kf-float-item {
+  position: absolute;
+  top: -150px;
+  left: 0;
+  width: var(--kf-size, 65px);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: kf-float-fall var(--kf-duration, 12s) linear forwards;
+}
+
+/* ===== 3. CHUYỂN ĐỘNG RƠI ===== */
+@keyframes kf-float-fall {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(0, -5vh, 0)
+      rotate(var(--kf-rotate-start, 0deg));
+  }
+
+  10% {
+    opacity: var(--kf-opacity, 0.3);
+  }
+
+  25% {
+    transform:
+      translate3d(var(--kf-drift-1, 30px), 25vh, 0)
+      rotate(var(--kf-rotate-mid, 45deg));
+  }
+
+  50% {
+    transform:
+      translate3d(var(--kf-drift-2, -30px), 55vh, 0)
+      rotate(var(--kf-rotate-end, 100deg));
+  }
+
+  75% {
+    transform:
+      translate3d(var(--kf-drift-3, 35px), 85vh, 0)
+      rotate(var(--kf-rotate-mid, 45deg));
+  }
+
+  90% {
+    opacity: var(--kf-opacity, 0.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(var(--kf-drift-4, -20px), 115vh, 0)
+      rotate(var(--kf-rotate-end, 100deg));
+  }
+}
+
+/* ===== 4. TỐI ƯU MOBILE ===== */
+@media (max-width: 768px) {
+  #kf-floating-effects .kf-float-item {
+    width: calc(var(--kf-size, 65px) * 0.72);
+  }
+}
+
+/* ===== 5. TẮT KHI NGƯỜI DÙNG GIẢM CHUYỂN ĐỘNG ===== */
+@media (prefers-reduced-motion: reduce) {
+  #kf-floating-effects {
+    display: none !important;
+  }
+}
+</style>
+
 <!-- KIEUFARM AI CHATBOT TEST -->
  <!-- <div id="kf-ai-chat">
   <button class="kf-ai-launcher" id="kfAiOpen" aria-label="Mở trợ lý AI">
