@@ -1505,7 +1505,7 @@ margin-bottom: 0;
 }
 
 #kf-investment-report .kf-ir-table th:first-child {
-  text-align: left;
+  text-align: center;
   min-width: 220px;
 }
 
@@ -1553,6 +1553,39 @@ margin-bottom: 0;
   letter-spacing: .7px;
   padding: 12px 14px;
   text-align: left;
+}
+
+/* BẢNG DỰ TOÁN 2 CỘT */
+#kf-investment-report .kf-ir-budget-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+#kf-investment-report .kf-ir-budget-table th:first-child {
+  width: 72%;
+text-align: center;
+}
+
+#kf-investment-report .kf-ir-budget-table th:last-child {
+  width: 28%;
+  text-align: center;
+}
+
+#kf-investment-report .kf-ir-budget-table td:last-child {
+  color: #02702B;
+  font-weight: 800;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  #kf-investment-report .kf-ir-budget-table {
+    font-size: 12px;
+  }
+
+  #kf-investment-report .kf-ir-budget-table th,
+  #kf-investment-report .kf-ir-budget-table td {
+    padding: 12px 9px;
+  }
 }
 
 /* COLLAPSE VẬT TƯ */
@@ -3163,11 +3196,37 @@ width: 100vw;
   font-weight: 800;
 }
 
-#kf-harvest-gallery .kf-hg-caption p {
-  margin: 0;
-  color: #758178;
+#kf-harvest-gallery .kf-hg-caption {
+  padding: 12px 25px;
+  text-align: left;
+}
+
+#kf-harvest-gallery .kf-hg-caption h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#kf-harvest-gallery .kf-hg-meta {
+  margin-top: 6px;
+}
+
+#kf-harvest-gallery .kf-hg-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.4;
+}
+
+#kf-harvest-gallery .kf-hg-meta-row span {
+  color: #758178;
+}
+
+#kf-harvest-gallery .kf-hg-meta-row strong {
+  color: #004D34;
+  text-align: right;
 }
 
 #kf-harvest-gallery .kf-hg-footer {
@@ -3665,165 +3724,49 @@ html {
 </div>
     </div>
 
-    <!-- PHẦN 1: BẢNG ĐẦU TƯ -->
-    <div class="kf-ir-block">
-      <div class="kf-ir-section-title">
-        <span class="kf-ir-number">01</span>
-        <div>
-          <h3>Dự toán đầu tư trọn gói</h3>
-          <p>So sánh chi tiết 3 phương án đầu tư</p>
-        </div>
-      </div>
-
-      <div class="kf-ir-table-wrap">
-        <table class="kf-ir-table">
-          <thead>
-            <tr>
-              <th>HẠNG MỤC</th>
-              <th>GÓI 01<br><small>TIẾT KIỆM</small></th>
-              <th>GÓI 02<br><small>TIÊU CHUẨN</small></th>
-              <th>GÓI 03<br><small>NÂNG CAO</small></th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr class="kf-ir-group">
-              <td colspan="4">A. VỐN ĐẦU TƯ BAN ĐẦU</td>
-            </tr>
-
-            <tr>
-              <td>Nhà màng</td>
-              <td>Mái vòm 8m<br>Hệ lắp ráp tiết kiệm</td>
-              <td>Mái vòm 8–9,5m<br>Hệ lắp ráp tốt</td>
-              <td>Một mái gió 9,5m<br>Hệ lắp ráp tốt</td>
-            </tr>
-            <tr>
-              <td>Hệ thống treo trái</td>
-              <td>Kẽm treo trái</td>
-              <td>Kẽm treo trái</td>
-              <td>Cáp treo trái</td>
-            </tr>
-            <tr>
-              <td>Bộ điều khiển trung tâm</td>
-              <td>1HP</td>
-              <td>1HP</td>
-              <td>1HP</td>
-            </tr>
-            <tr>
-              <td>Bút đo pH/EC</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Khúc xạ kế đo độ ngọt (Brix)</td>
-              <td>—</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-
-            <tr class="kf-ir-group">
-              <td colspan="4">B. VẬT TƯ SẢN XUẤT THEO VỤ</td>
-            </tr>
-          </tbody>
-
-          <tbody id="kf-ir-extra" class="kf-ir-extra">
-            <tr>
-              <td>Vật tư tưới</td>
-              <td>Ống drip – 1 vụ</td>
-              <td>Ống drip – 2 vụ</td>
-              <td>Vật tư tưới Kieufarm</td>
-            </tr>
-            <tr>
-              <td>Hạt giống</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Combo phân bón AB tổng hợp</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Dây treo trái</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Khay xốp ươm hạt</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Giá thể ươm hạt TS2</td>
-              <td>Có</td>
-              <td>Có</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Thanh giá thể xơ dừa</td>
-              <td>—</td>
-              <td>Loại 4 lỗ</td>
-              <td>Loại 4 lỗ</td>
-            </tr>
-            <tr>
-              <td>Đế kê bầu</td>
-              <td>—</td>
-              <td>—</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Combo thuốc BVTV / phân bón lá Kieufarm</td>
-              <td>—</td>
-              <td>—</td>
-              <td>Có</td>
-            </tr>
-            <tr>
-              <td>Bạt địa trải nền</td>
-              <td>—</td>
-              <td>—</td>
-              <td>Có</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- NÚT XEM THÊM -->
-      <button type="button" class="kf-ir-toggle" id="kf-ir-toggle"
-        aria-expanded="false" aria-controls="kf-ir-extra">
-        <span class="kf-ir-toggle-text">XEM THÊM HẠNG MỤC VẬT TƯ SẢN XUẤT</span>
-        <svg class="kf-ir-chevron" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </button>
-
-      <!-- TỔNG VỐN -->
-      <div class="kf-ir-total">
-        <div class="kf-ir-total-heading">
-          <span>TỔNG VỐN ĐẦU TƯ TRỌN GÓI 3000 m²</span>
-          <small>Chi phí trọn gói dự kiến theo từng phương án</small>
-        </div>
-        <div class="kf-ir-total-grid">
-          <div class="kf-ir-total-item">
-            <span>GÓI 01 · TIẾT KIỆM</span>
-            <strong>Đang cập nhật...</strong>
-          </div>
-          <div class="kf-ir-total-item">
-            <span>GÓI 02 · TIÊU CHUẨN</span>
-            <strong>Đang cập nhật...</strong>
-          </div>
-          <div class="kf-ir-total-item">
-            <span>GÓI 03 · NÂNG CAO</span>
-            <strong>Đang cập nhật...</strong>
-          </div>
-        </div>
-      </div>
+<!-- PHẦN 1: BẢNG DỰ TOÁN ĐẦU TƯ -->
+<div class="kf-ir-block">
+  <div class="kf-ir-section-title">
+    <span class="kf-ir-number">01</span>
+    <div>
+      <h3>Dự toán đầu tư & vật tư sản xuất</h3>
+      <p>Các hạng mục đầu tư và chi phí vật tư dự kiến</p>
     </div>
+  </div>
+
+  <div class="kf-ir-table-wrap">
+    <table class="kf-ir-table kf-ir-budget-table">
+      <thead>
+        <tr>
+          <th>HẠNG MỤC</th>
+          <th>GIÁ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="kf-ir-group">
+          <td colspan="2">A. VỐN ĐẦU TƯ BAN ĐẦU</td>
+        </tr>
+        <tr>
+          <td>
+            Nhà màng, hệ thống treo trái, hệ thống tưới,
+            bộ điều khiển trung tâm và thiết bị đo.
+          </td>
+          <td>Liên hệ báo giá</td>
+        </tr>
+        <tr class="kf-ir-group">
+          <td colspan="2">B. VẬT TƯ SẢN XUẤT THEO VỤ</td>
+        </tr>
+        <tr>
+          <td>
+            Hạt giống, phân bón, thuốc BVTV, giá thể,
+            dây treo trái và các vật tư canh tác.
+          </td>
+          <td>Liên hệ báo giá</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
     <!-- PHẦN 2: SẢN LƯỢNG -->
     <div class="kf-ir-block kf-ir-yield">
@@ -3847,25 +3790,25 @@ html {
           </thead>
           <tbody>
             <tr>
-              <td><span class="kf-ir-grade">L1</span></td>
+              <td style="text-align: center;"><span class="kf-ir-grade">L1</span></td>
               <td>Đang cập nhật... kg</td>
               <td>Đang cập nhật... VNĐ</td>
               <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr>
-              <td><span class="kf-ir-grade">L2</span></td>
+              <td style="text-align: center;"><span class="kf-ir-grade">L2</span></td>
               <td>Đang cập nhật.... kg</td>
               <td>Đang cập nhật... VNĐ</td>
               <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr>
-              <td><span class="kf-ir-grade">L3</span></td>
+              <td style="text-align: center;"><span class="kf-ir-grade">L3</span></td>
               <td>Đang cập nhật... kg</td>
               <td>Đang cập nhật... VNĐ</td>
               <td>Đang cập nhật... VNĐ</td>
             </tr>
             <tr class="kf-ir-yield-total">
-              <td>TỔNG CỘNG</td>
+              <td style="text-align: center;">TỔNG CỘNG</td>
               <td>Đang cập nhật... kg</td>
               <td>—</td>
               <td>Đang cập nhật...</td>
@@ -3946,13 +3889,26 @@ html {
 
       <div class="kf-hg-item">
         <div class="kf-hg-photo">
-          <img src="https://bizweb.dktcdn.net/100/369/736/files/anh_thieu_thu_dua_kieufarm_1.jpg?v=1796192090757" alt="Hình ảnh thu hoạch dưa lưới thực tế">
+          <img src="https://bizweb.dktcdn.net/100/369/736/files/anh_thieu_thu_dua_kieufarm_1.jpg?v=1796356954553" alt="Hình ảnh thu hoạch dưa lưới thực tế">
           <span class="kf-hg-number">01</span>
         </div>
         <div class="kf-hg-caption">
-          <span>THU HOẠCH</span>
-          <h3>Thu hoạch dưa tại vườn</h3>
-          <p>Hình ảnh phiếu thu dưa lưới trực tiếp tại vườn.</p>
+  <h3>Thu hoạch dưa tại vườn anh V</h3>
+
+  <div class="kf-hg-meta">
+    <div class="kf-hg-meta-row">
+      <span>-Địa chỉ: Đắk Lắk</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Diện tích: 1000m²</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Ngày thu: 30/09/2026</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Sản lượng: ~2.4 Tấn (Chưa tính L3)</span>
+  </div>
+</div>
         </div>
       </div>
 
@@ -3962,9 +3918,22 @@ html {
           <span class="kf-hg-number">02</span>
         </div>
        <div class="kf-hg-caption">
-          <span>THU HOẠCH</span>
-          <h3>Thu hoạch dưa tại vườn</h3>
-          <p>Hình ảnh phiếu thu dưa lưới trực tiếp tại vườn.</p>
+  <h3>Thu hoạch dưa tại vườn anh B</h3>
+
+  <div class="kf-hg-meta">
+    <div class="kf-hg-meta-row">
+      <span>-Địa chỉ: Trà Vinh</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Diện tích: 1000m²</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Ngày thu: 16/10/2026</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Sản lượng: ~2 Tấn (Chưa tính L3)</span>
+  </div>
+</div>
         </div>
       </div>
 
@@ -3974,9 +3943,21 @@ html {
           <span class="kf-hg-number">03</span>
         </div>
          <div class="kf-hg-caption">
-          <span>THU HOẠCH</span>
-          <h3>Thu hoạch dưa tại vườn</h3>
-          <p>Hình ảnh phiếu thu dưa lưới trực tiếp tại vườn.</p>
+  <h3>Thu hoạch dưa tại vườn anh P</h3>
+  <div class="kf-hg-meta">
+    <div class="kf-hg-meta-row">
+      <span>-Địa chỉ: Sóc Trăng</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Diện tích: 1000m²</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Ngày thu: 14/10/2026</span>
+    </div>
+    <div class="kf-hg-meta-row">
+      <span>-Sản lượng: ~2 Tấn (Chưa tính L3)</span>
+    </div>
+</div>
         </div>
       </div>
 
