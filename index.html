@@ -4830,6 +4830,9 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
     if (role === "bot" && showConsult) {
       var wrap = document.createElement("div");
       wrap.style.marginTop = "12px";
+      wrap.style.width = "100%";
+      wrap.style.display = "flex";
+      wrap.style.justifyContent = "flex-start";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "📋 NHẬN TƯ VẤN";
