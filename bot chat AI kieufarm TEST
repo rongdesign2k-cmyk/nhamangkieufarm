@@ -381,11 +381,11 @@ async function buildSystem(env, productResults, latestQuestion, questionAnalysis
   try { site = await getSiteText(env, latestQuestion); } catch (e) { console.error("site error", e && e.message); }
   let prompt = SYSTEM;
   if (questionAnalysis) {
-    prompt += "\\n\\nPHÂN TÍCH Ý ĐỊNH CÂU HỎI (chỉ dùng để hiểu đúng câu khách, không xem là dữ kiện sản phẩm):\\n"
-      + "Ý định: " + questionAnalysis.intent + "\\n"
-      + "Câu hỏi đã diễn giải: " + questionAnalysis.understoodQuestion + "\\n"
+    prompt += "\n\nPHÂN TÍCH Ý ĐỊNH CÂU HỎI (chỉ dùng để hiểu đúng câu khách, không xem là dữ kiện sản phẩm):\n"
+      + "Ý định: " + questionAnalysis.intent + "\n"
+      + "Câu hỏi đã diễn giải: " + questionAnalysis.understoodQuestion + "\n"
       + "Truy vấn tra cứu: " + questionAnalysis.searchQuery
-      + "\\nHãy trả lời câu hỏi gốc của khách, không trả lời máy móc theo truy vấn tra cứu.";
+      + "\nHãy trả lời câu hỏi gốc của khách, không trả lời máy móc theo truy vấn tra cứu.";
   }
   if (site) prompt += "\n\nNỘI DUNG ĐỌC TRỰC TIẾP TỪ WEBSITE KIEUFARM (mỗi phần có URL nguồn; ưu tiên trang khớp câu hỏi; không tự bịa số liệu):\n" + site;
   prompt += "\n\nQUY TẮC TÌM SẢN PHẨM VÀ GỬI LINK: Khi khách hỏi về sản phẩm, vật tư, giống, phân bón, thuốc, hệ thống tưới hoặc trái cây, ưu tiên dữ liệu SẢN PHẨM TÌM ĐƯỢC bên dưới. Nếu có kết quả phù hợp, trả lời tên, giá/tình trạng nếu dữ liệu có ghi và mô tả ngắn đúng nội dung trang; bắt buộc đặt URL đầy đủ của trang sản phẩm ở cuối câu trả lời. Chỉ gửi URL có trong dữ liệu, không tự tạo link. Nếu không có kết quả phù hợp, nói rõ chưa tìm thấy sản phẩm tương ứng trên website và hỏi thêm tên/nhóm hàng; không đoán link, giá hoặc tồn kho. Giá có thể thay đổi, khách nên kiểm tra tại trang sản phẩm. Không lấy giá sản phẩm khác để trả lời.\n\nSẢN PHẨM TÌM ĐƯỢC TRÊN WEBSITE KIEUFARM:\n" + (productResults && productResults.length ? JSON.stringify(productResults) : "Không tìm thấy kết quả phù hợp cho câu hỏi hiện tại.");
