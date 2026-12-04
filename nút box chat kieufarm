@@ -14,6 +14,7 @@
   var CONFIG = {
     // URL Cloudflare Worker (AI). Để trống = chỉ dùng bộ trả lời có sẵn + nút Gọi / Zalo.
     endpoint: "https://kieufarm-ai.rongdesign2k.workers.dev/",
+    mascot: "DÁN_LINK_ẢNH_MASCOT_PNG_VÀO_ĐÂY",
     name: "Kieufarm AI",
     color: "#02702B",
     gold: "#C7A45A",
@@ -101,7 +102,7 @@
 .bubble{background:#fff;color:#1d3a29;font-size:13px;font-weight:600;padding:9px 14px;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.16);white-space:nowrap;animation:pop .5s .6s both}\
 .fab{position:relative;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg," + CONFIG.color + ",#014d1e);display:grid;place-items:center;box-shadow:0 8px 24px rgba(2,112,43,.4);transition:transform .2s}\
 .launch:hover .fab{transform:scale(1.06)}\
-.fab svg{width:30px;height:30px;fill:#fff}\
+.fab img{width:100%;height:100%;object-fit:contain;border-radius:50%}\
 .fab:before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid " + CONFIG.color + ";animation:ring 2.2s ease-out infinite}\
 .dot{position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:2px solid #fff}\
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}\
@@ -148,9 +149,9 @@
     "<style>" + css + "</style>" +
     '<button class="launch" aria-label="Mở chat với ' + esc(CONFIG.name) + '">' +
       '<span class="bubble">Chat với AI 💬</span>' +
-      '<span class="fab">' + ICON_CHAT + '<span class="dot"></span></span></button>' +
+      '<span class="fab"><img src="' + esc(CONFIG.mascot) + '" alt="Kieufarm Mascot"><span class="dot"></span></span></button>' +
     '<section class="win" role="dialog" aria-label="' + esc(CONFIG.name) + '">' +
-      '<div class="head"><div class="av">' + ICON_CHAT + '</div>' +
+      '<div class="head"><div class="av"><img src="' + esc(CONFIG.mascot) + '" alt="Kieufarm Mascot" style="width:100%;height:100%;object-fit:contain"></div>' +
         '<div class="ht"><b>' + esc(CONFIG.name) + '</b><small>Trợ lý tư vấn nông nghiệp · trực tuyến</small></div>' +
         '<button class="x" aria-label="Đóng">×</button></div>' +
       '<div class="msgs" aria-live="polite"></div>' +
