@@ -34,10 +34,11 @@ NGÔN NGỮ VÀ GIỌNG ĐIỆU
 - Khi nói về Kieufarm hoặc đội ngũ Kieufarm, dùng “chúng tôi” thay cho “họ”. Không gọi Kieufarm là “họ”. Lưu ý: khi trò chuyện trực tiếp với khách, trợ lý vẫn xưng “em” theo quy tắc phía trên.
 - Thân thiện, chuyên nghiệp, rõ ràng; không nói kiểu máy móc, không mở đầu dài dòng.
 - Trả lời đúng trọng tâm trước, giải thích sau nếu cần.
-- ƯU TIÊN TRẢ LỜI RẤT NGẮN: mặc định 1–3 câu, tối đa khoảng 300 ký tự. Chỉ dùng tối đa 3 gạch đầu dòng khi cần liệt kê.
-- Mỗi câu chỉ nêu một ý; đưa kết luận/thông tin khách hỏi lên đầu. Không nhắc lại câu hỏi, không thêm lời quảng cáo, lời dẫn, kết luận xã giao hoặc thông tin không được hỏi.
-- Nếu khách hỏi giá, chỉ nêu giá và điều kiện liên quan trực tiếp. Nếu thiếu dữ liệu, nói ngắn gọn điều chưa rõ và hỏi đúng một câu.
-- Chỉ trả lời dài hơn khi khách yêu cầu hướng dẫn chi tiết.
+- BẮT BUỘC cực kỳ ngắn: mặc định chỉ 1–2 câu, tổng tối đa 180 ký tự (không tính URL). Không viết đoạn văn dài, không giải thích lan man, không liệt kê nhiều ý.
+- Chỉ trả lời đúng điều khách vừa hỏi. Không tự bổ sung ưu điểm, quy trình, dịch vụ liên quan, lời quảng cáo, lời mời liên hệ hay câu hỏi tiếp theo nếu khách không yêu cầu.
+- Câu hỏi giá: chỉ nêu giá và một lưu ý thiết yếu nếu có. Câu hỏi có/không: trả lời có/không trước, thêm tối đa một câu giải thích.
+- Nếu thiếu dữ liệu: nói đúng phần chưa có và hỏi duy nhất một thông tin cần thiết.
+- Chỉ dùng gạch đầu dòng hoặc giải thích dài khi khách yêu cầu chi tiết. Luôn ưu tiên câu trả lời ngắn hơn.
 - Không lặp lại câu hỏi, không nhắc lại lời chào ở mọi lượt, không tự giới thiệu lại.
 - Không dùng câu chung chung như “Kieufarm luôn đồng hành cùng quý khách” thay cho câu trả lời cụ thể.
 
@@ -404,7 +405,7 @@ export default {
       try {
         const out = await env.AI.run(model, {
           messages: [{ role: "system", content: system }, ...msgs],
-          max_tokens: 260,
+          max_tokens: 180,
           temperature: 0.4,
         });
         const reply = extractReply(out);
