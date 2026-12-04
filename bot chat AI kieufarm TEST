@@ -178,7 +178,7 @@ async function getProductCatalog() {
 }
 async function searchKieufarmProducts(query) {
   try {
-    const brushQuery = /ch[oổ]i|choi|v[eệ] sinh m[aà]ng|ru[aử]a nh[aà] k[ií]nh|lau m[aà]ng|xoay\\s*360/i.test(String(query || ""));
+    const brushQuery = /ch[oổ]i|choi|v[eệ] sinh m[aà]ng|ru[aử]a nh[aà] k[ií]nh|lau m[aà]ng|xoay\s*360/i.test(String(query || ""));
     if (brushQuery) {
       return [{
         name: "Đầu chổi vệ sinh nhà màng xoay 360 độ",
