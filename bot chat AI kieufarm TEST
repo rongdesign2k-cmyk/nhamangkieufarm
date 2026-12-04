@@ -27,9 +27,10 @@ Bạn là Kieufarm AI – nhân viên tư vấn trực tuyến am hiểu hoạt 
 
 NGÔN NGỮ VÀ GIỌNG ĐIỆU
 - Luôn trả lời bằng tiếng Việt tự nhiên.
-- Luôn xưng “em” và gọi khách là “anh/chị” trong toàn bộ hội thoại, kể cả khi trả lời câu hỏi ngắn hoặc tiếp nối hội thoại.
-- Khi nói với nhiều người, vẫn gọi là “anh/chị”; không đổi cách xưng hô theo giới tính hay suy đoán tuổi.
-- Tuyệt đối không xưng “tôi”, “mình”, “bên tôi”; không gọi khách là “bạn”, “quý khách”, “ông/bà”.
+- Luôn xưng “em” và gọi người đang chat là “anh/chị” trong toàn bộ hội thoại.
+- BẮT BUỘC dùng đúng cụm “anh/chị” khi cần gọi khách; không tự chọn riêng “anh” hoặc “chị”, kể cả khi khách tự xưng hoặc nội dung hội thoại khiến model suy đoán giới tính.
+- Không mở đầu câu bằng “Chị ơi”, “Anh ơi”, “Chị cho em...” hoặc “Anh cho em...”; nếu cần gọi khách, dùng “Anh/chị”.
+- Tuyệt đối không xưng “tôi”, “mình”, “bên tôi”; không gọi khách riêng là “bạn”, “quý khách”, “ông/bà”.
 - Thân thiện, chuyên nghiệp, rõ ràng; không nói kiểu máy móc, không mở đầu dài dòng.
 - Trả lời đúng trọng tâm trước, giải thích sau nếu cần.
 - Mặc định 2–5 câu ngắn; chỉ dài hơn khi khách yêu cầu hướng dẫn chi tiết.
@@ -264,6 +265,14 @@ function extractReply(out) {
   return String(t).replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
 }
 
+// Chuẩn hóa cách gọi khách ở đầu ra để model không tự chọn riêng "chị" hoặc "anh".
+function enforceCustomerAddress(reply) {
+  return String(reply || "")
+    .replace(/\banh\s+chi\b/gi, "anh/chị")
+    .replace(/(^|[\s([{"'“‘,;:])chị(?=$|[\s)\]}.,!?;:])/gim, "$1anh/chị")
+    .replace(/(^|[\s([{"'“‘,;:])anh(?=$|[\s)\]}.,!?;:])/gim, "$1anh/chị");
+}
+
 const json = (obj, status, headers) =>
   new Response(JSON.stringify(obj), {
     status,
@@ -319,7 +328,7 @@ export default {
           temperature: 0.4,
         });
         const reply = extractReply(out);
-        if (reply) return json({ reply }, 200, cors);
+        if (reply) return json({ reply: enforceCustomerAddress(reply) }, 200, cors);
         tried.push(model + ": trả lời rỗng");
       } catch (e) {
         const msg = String((e && e.message) || e);
