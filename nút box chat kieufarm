@@ -1,0 +1,272 @@
+<!-- KIEUFARM AI CHAT: dán nguyên khối này vào cuối trang, trước thẻ đóng body -->
+<script>
+/*!
+ * Kieufarm AI Chat Widget  v2
+ * Cài đặt: gắn file này bằng 1 thẻ script (src = đường dẫn tới file) ngay trước thẻ đóng body,
+ * hoặc dán nguyên nội dung file này vào một thẻ script.
+ * Dùng Shadow DOM nên giao diện không bị theme Sapo đè CSS.
+ */
+(function () {
+  if (window.__kfChatLoaded) return;
+  window.__kfChatLoaded = true;
+
+  /* ============ CẤU HÌNH — chỉ cần sửa ở đây ============ */
+  var CONFIG = {
+    // URL Cloudflare Worker (AI). Để trống = chỉ dùng bộ trả lời có sẵn + nút Gọi / Zalo.
+    endpoint: "https://kieufarm-ai.rongdesign2k.workers.dev/",
+    name: "Kieufarm AI",
+    color: "#02702B",
+    gold: "#C7A45A",
+    phone: "0343709005",
+    phoneText: "0343 709 005",
+    zalo: "https://zalo.me/0343709005",
+    email: "kieufarm@gmail.com",
+    right: 22,      // px cách mép phải
+    bottom: 180,    // px cách mép dưới (đặt cao hơn nút Gọi/Zalo hiện có)
+    mobileBottom: 150,
+    greeting:
+      "Xin chào anh/chị! 👋 Em là trợ lý AI của Kieufarm. Em có thể tư vấn về nhà màng, hệ thống tưới, vật tư, kỹ thuật trồng dưa lưới và chính sách bao tiêu đầu ra. Anh/chị cần hỗ trợ gì ạ?",
+    chips: [
+      "Đầu tư trồng dưa lưới cần gì?",
+      "Chi phí nhà màng bao nhiêu?",
+      "Chính sách bao tiêu đầu ra",
+      "Quy trình hợp tác"
+    ]
+  };
+
+  /* ============ Bộ trả lời dự phòng (khi chưa có AI / AI lỗi) ============ */
+  var KB = [
+    { k: ["gia", "chi phi", "bao nhieu", "bao gia", "von", "du toan"],
+      a: "Chi phí phụ thuộc diện tích, vị trí và cấu hình nhà màng. Kieufarm báo giá theo từng khu đất (áp dụng theo diện tích và điều kiện thực tế của khu đất) gồm: (A) vốn đầu tư ban đầu – nhà màng, hệ thống treo trái, tưới, bộ điều khiển, thiết bị đo; (B) vật tư sản xuất theo vụ.\nĐể có báo giá chính xác, anh/chị gọi **{phone}** hoặc nhắn Zalo giúp em nhé." },
+    { k: ["nha mang", "khung", "thi cong", "ha tang"],
+      a: "Kieufarm thiết kế và thi công nhà màng sản xuất theo điều kiện thực tế của từng khu đất, kèm hệ thống tưới nhỏ giọt, châm phân và khu phụ trợ. Đội ngũ có kinh nghiệm nhà màng và canh tác công nghệ cao.\nAnh/chị cho em biết diện tích và khu vực để bên em tư vấn phương án phù hợp nhé." },
+    { k: ["tuoi", "nho giot", "cham phan", "tu dong"],
+      a: "Hệ thống tưới nhỏ giọt và châm phân tự động giúp cây nhận đủ nước, dinh dưỡng mỗi ngày mà tiết kiệm công chăm sóc. Kieufarm thiết kế hệ thống theo diện tích và nguồn nước của từng vườn.\nGọi **{phone}** để kỹ thuật tư vấn cụ thể ạ." },
+    { k: ["vat tu", "giong", "phan bon", "thuoc", "gia the"],
+      a: "Kieufarm cung cấp vật tư sản xuất theo vụ: hạt giống, phân bón, thuốc BVTV, giá thể, dây treo trái và các vật tư canh tác khác. Bảng giá vật tư bên em báo theo từng vụ, anh/chị liên hệ **{phone}** để nhận nhé." },
+    { k: ["ky thuat", "cham soc", "quy trinh canh tac", "kinh nghiem", "sau benh"],
+      a: "Kieufarm đồng hành kỹ thuật xuyên suốt: chuyển giao quy trình canh tác, theo dõi và hỗ trợ trong quá trình sản xuất – cầm tay chỉ việc cho nhà vườn chưa có kinh nghiệm." },
+    { k: ["thu mua", "bao tieu", "dau ra", "hop dong", "tieu thu"],
+      a: "Kieufarm bao tiêu đầu ra bằng hợp đồng. Hai bên thống nhất trước khi triển khai: giá và phương thức xác định giá, tiêu chuẩn chất lượng, quy cách – sản lượng – lịch giao nhận, điều kiện thanh toán và trách nhiệm mỗi bên.\nĐể trao đổi chính sách thu mua chi tiết, anh/chị gọi **{phone}** ạ." },
+    { k: ["quy trinh", "hop tac", "buoc", "bat dau", "dau tu"],
+      a: "Quy trình hợp tác gồm 5 bước:\n1. Tiếp nhận nhu cầu (đất, ngân sách, mục tiêu)\n2. Khảo sát thực tế khu đất\n3. Đề xuất phương án và kế hoạch đầu tư\n4. Ký kết và triển khai\n5. Vận hành, đồng hành kỹ thuật và thu mua\nAnh/chị cho em xin diện tích và khu vực dự kiến để bên em tư vấn nhé." },
+    { k: ["dien tich", "dat", "hecta", "m2", "1000", "3000"],
+      a: "Kieufarm đã tiếp nhận và triển khai mô hình từ quy mô 1.000 m²; phương án cụ thể phụ thuộc điều kiện khu đất. Anh/chị cho em biết diện tích, khu vực và ngân sách dự kiến để chuyên gia tư vấn cấu hình phù hợp." },
+    { k: ["du an", "thuc te", "khach hang", "vuon", "thu hoach", "san luong"],
+      a: "Kieufarm đã triển khai nhà màng dưa lưới tại nhiều địa phương như Bình Thuận, Đắk Lắk, Kiên Giang, Bà Rịa, Trà Vinh, Sóc Trăng… Anh/chị xem mục Dự án tiêu biểu và Hình ảnh thu hoạch thực tế trên trang để tham khảo nhé." },
+    { k: ["lien he", "dia chi", "hotline", "so dien thoai", "sdt", "email", "zalo", "o dau"],
+      a: "Thông tin liên hệ Kieufarm:\n📞 Hotline: **{phone}**\n✉️ Email: " + CONFIG.email + "\n📍 27 Võ Thị Liễu, Khu Phố 4, An Phú Đông, TP. Hồ Chí Minh" },
+    { k: ["xin chao", "chao", "hello", "hi ", "alo"],
+      a: "Chào anh/chị! Em có thể hỗ trợ về nhà màng, tưới, vật tư, kỹ thuật và bao tiêu đầu ra. Anh/chị muốn tìm hiểu phần nào ạ?" }
+  ];
+  var FALLBACK_DEFAULT =
+    "Cảm ơn anh/chị đã quan tâm! Với câu hỏi này, để chính xác nhất anh/chị vui lòng gọi **{phone}** hoặc nhắn Zalo, chuyên gia Kieufarm sẽ tư vấn trực tiếp ạ.";
+
+  /* ============ Tiện ích ============ */
+  function norm(s) {
+    return " " + String(s).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d") + " ";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g, "<br>");
+  }
+  function localAnswer(q) {
+    var n = norm(q), best = null, bestScore = 0;
+    KB.forEach(function (e) {
+      var sc = 0;
+      e.k.forEach(function (w) { if (n.indexOf(w) > -1) sc += w.length; });
+      if (sc > bestScore) { bestScore = sc; best = e; }
+    });
+    return (best ? best.a : FALLBACK_DEFAULT).replace(/\{phone\}/g, CONFIG.phoneText);
+  }
+
+  /* ============ Giao diện (Shadow DOM) ============ */
+  var host = document.createElement("div");
+  host.id = "kf-chat-host";
+  host.style.cssText = "all:initial;position:fixed;z-index:2147483000;right:0;bottom:0;";
+  var root = host.attachShadow({ mode: "open" });
+
+  var css = "\
+:host{all:initial}\
+*{box-sizing:border-box;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}\
+.launch{position:fixed;right:" + CONFIG.right + "px;bottom:" + CONFIG.bottom + "px;display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:0}\
+.bubble{background:#fff;color:#1d3a29;font-size:13px;font-weight:600;padding:9px 14px;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.16);white-space:nowrap;animation:pop .5s .6s both}\
+.fab{position:relative;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg," + CONFIG.color + ",#014d1e);display:grid;place-items:center;box-shadow:0 8px 24px rgba(2,112,43,.4);transition:transform .2s}\
+.launch:hover .fab{transform:scale(1.06)}\
+.fab svg{width:30px;height:30px;fill:#fff}\
+.fab:before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid " + CONFIG.color + ";animation:ring 2.2s ease-out infinite}\
+.dot{position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:2px solid #fff}\
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}\
+@keyframes pop{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}\
+.win{position:fixed;right:" + CONFIG.right + "px;bottom:" + (CONFIG.bottom + 76) + "px;width:380px;height:min(580px,calc(100vh - " + (CONFIG.bottom + 96) + "px));background:#fff;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;transition:.22s ease}\
+.win.open{opacity:1;visibility:visible;transform:none}\
+.head{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff;background:linear-gradient(120deg," + CONFIG.color + ",#014d1e)}\
+.av{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}\
+.av svg{width:24px;height:24px;fill:#fff}\
+.ht{flex:1;line-height:1.3}.ht b{display:block;font-size:15px}.ht small{font-size:11.5px;opacity:.9}\
+.ht small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#58f58f;margin-right:6px}\
+.x{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}\
+.msgs{flex:1;overflow-y:auto;padding:14px;background:#f6f8f5;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}\
+.m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;animation:in .2s ease}\
+.m.bot{align-self:flex-start;background:#fff;color:#243b2e;border:1px solid #e3ebe5;border-bottom-left-radius:4px}\
+.m.user{align-self:flex-end;background:" + CONFIG.color + ";color:#fff;border-bottom-right-radius:4px}\
+.m a{color:inherit;text-decoration:underline}\
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\
+.typing{display:flex;gap:4px;padding:13px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:#9bb3a2;animation:b 1.1s infinite}\
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}\
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}\
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px;background:#f6f8f5}\
+.chips button{border:1px solid #cfe0d3;background:#fff;color:#1f5a35;font-size:12.5px;padding:7px 11px;border-radius:16px;cursor:pointer}\
+.chips button:hover{background:#eaf4ed;border-color:" + CONFIG.color + "}\
+.cta{display:flex;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid #e8eee9}\
+.cta a{flex:1;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 6px;border-radius:9px;color:#fff}\
+.cta .call{background:#d62828}.cta .zalo{background:#0068ff}\
+.in{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 12px;background:#fff}\
+.in textarea{flex:1;resize:none;border:1px solid #d9e5dc;border-radius:12px;padding:10px 12px;font-size:14px;max-height:96px;outline:none;line-height:1.4}\
+.in textarea:focus{border-color:" + CONFIG.color + "}\
+.in button{width:42px;height:42px;border-radius:50%;border:0;background:" + CONFIG.color + ";cursor:pointer;display:grid;place-items:center;flex:none}\
+.in button:disabled{opacity:.5;cursor:default}\
+.in button svg{width:19px;height:19px;fill:#fff}\
+.foot{text-align:center;font-size:10.5px;color:#94a39a;padding:0 0 8px;background:#fff}\
+@media(max-width:700px){\
+.launch{right:14px;bottom:" + CONFIG.mobileBottom + "px}.bubble{display:none}.fab{width:56px;height:56px}\
+.win{right:8px;left:8px;width:auto;bottom:" + (CONFIG.mobileBottom + 70) + "px;height:min(540px,calc(100vh - " + (CONFIG.mobileBottom + 90) + "px))}}\
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}";
+
+  var ICON_CHAT = '<svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 2.6 1.2 4.9 3.2 6.5L4 22l4.6-2.3c1.1.3 2.2.4 3.4.4 5.5 0 10-4 10-9s-4.5-9-10-9Zm-4 10.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
+  var ICON_SEND = '<svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg>';
+
+  root.innerHTML =
+    "<style>" + css + "</style>" +
+    '<button class="launch" aria-label="Mở chat với ' + esc(CONFIG.name) + '">' +
+      '<span class="bubble">Chat với AI 💬</span>' +
+      '<span class="fab">' + ICON_CHAT + '<span class="dot"></span></span></button>' +
+    '<section class="win" role="dialog" aria-label="' + esc(CONFIG.name) + '">' +
+      '<div class="head"><div class="av">' + ICON_CHAT + '</div>' +
+        '<div class="ht"><b>' + esc(CONFIG.name) + '</b><small>Trợ lý tư vấn nông nghiệp · trực tuyến</small></div>' +
+        '<button class="x" aria-label="Đóng">×</button></div>' +
+      '<div class="msgs" aria-live="polite"></div>' +
+      '<div class="chips"></div>' +
+      '<div class="cta"><a class="call" href="tel:' + CONFIG.phone + '">📞 Gọi ' + esc(CONFIG.phoneText) + '</a>' +
+        '<a class="zalo" href="' + esc(CONFIG.zalo) + '" target="_blank" rel="noopener">💬 Chat Zalo</a></div>' +
+      '<div class="in"><textarea rows="1" placeholder="Nhập câu hỏi của anh/chị..." aria-label="Tin nhắn"></textarea>' +
+        '<button aria-label="Gửi">' + ICON_SEND + '</button></div>' +
+      '<div class="foot">Kieufarm AI · Thông tin mang tính tham khảo</div>' +
+    "</section>";
+
+  function q(sel) { return root.querySelector(sel); }
+  var launch = q(".launch"), win = q(".win"), msgs = q(".msgs"),
+      chips = q(".chips"), ta = q("textarea"), sendBtn = q(".in button");
+  var history = [], busy = false, consultConversation = false;
+
+  function add(text, role, showConsult) {
+    var d = document.createElement("div");
+    d.className = "m " + role;
+    d.innerHTML = fmt(text);
+    if (role === "bot" && showConsult) {
+      var wrap = document.createElement("div");
+      wrap.style.marginTop = "12px";
+      wrap.style.width = "100%";
+      wrap.style.display = "flex";
+      wrap.style.justifyContent = "flex-start";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "📋 NHẬN TƯ VẤN";
+      btn.style.cssText = "border:0;border-radius:9px;background:#02702B;color:#fff;font:700 13px Arial,sans-serif;padding:11px 16px;cursor:pointer;";
+      btn.addEventListener("click", function () {
+        if (typeof window.openKieufarmConsult === "function") window.openKieufarmConsult();
+      });
+      wrap.appendChild(btn);
+      d.appendChild(wrap);
+    }
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function typing() {
+    var d = document.createElement("div");
+    d.className = "m bot typing";
+    d.innerHTML = "<i></i><i></i><i></i>";
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function open() {
+    win.classList.add("open");
+    if (!msgs.children.length) add(CONFIG.greeting, "bot");
+    setTimeout(function () { ta.focus(); }, 250);
+  }
+  function close() { win.classList.remove("open"); }
+  launch.onclick = function () { win.classList.contains("open") ? close() : open(); };
+  q(".x").onclick = close;
+
+  CONFIG.chips.forEach(function (c) {
+    var b = document.createElement("button");
+    b.textContent = c;
+    b.onclick = function () { ask(c); };
+    chips.appendChild(b);
+  });
+
+  function callAI() {
+    if (!CONFIG.endpoint) return Promise.reject(new Error("no-endpoint"));
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, 25000);
+    return fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-10) }),
+      signal: ctrl.signal
+    }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.reply) throw new Error("empty");
+      return d.reply;
+    });
+  }
+
+  function ask(text) {
+    text = (text || "").trim();
+    if (!text || busy) return;
+    var qnorm = norm(text);
+    if (/nha mang|nha luoi|thi cong|lap dat|xay dung|du toan|chi phi dau tu|von dau tu|khu dat|dien tich|dau tu/.test(qnorm)) consultConversation = true;
+    busy = true; sendBtn.disabled = true;
+    chips.style.display = "none";
+    add(text, "user");
+    history.push({ role: "user", content: text });
+    ta.value = ""; ta.style.height = "auto";
+    var tp = typing();
+    callAI().catch(function (e) {
+      if (window.console) console.warn("[Kieufarm chat] dùng trả lời dự phòng:", e.message);
+      return new Promise(function (res) { setTimeout(function () { res(localAnswer(text)); }, 500); });
+    }).then(function (reply) {
+      tp.remove();
+      add(reply, "bot", consultConversation);
+      history.push({ role: "assistant", content: reply });
+      busy = false; sendBtn.disabled = false; ta.focus();
+    });
+  }
+
+  sendBtn.onclick = function () { ask(ta.value); };
+  ta.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(ta.value); }
+  });
+  ta.addEventListener("input", function () {
+    ta.style.height = "auto";
+    ta.style.height = Math.min(ta.scrollHeight, 96) + "px";
+  });
+
+  function mount() { document.body.appendChild(host); }
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+})();
+</script>
