@@ -4693,7 +4693,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
   /* ============ Bộ trả lời dự phòng (khi chưa có AI / AI lỗi) ============ */
   var KB = [
     { k: ["gia", "chi phi", "bao nhieu", "bao gia", "von", "du toan"],
-      a: "Chi phí phụ thuộc diện tích, vị trí và cấu hình nhà màng. Kieufarm báo giá theo từng khu đất (áp dụng cho diện tích từ 3.000 m² trở lên) gồm: (A) vốn đầu tư ban đầu – nhà màng, hệ thống treo trái, tưới, bộ điều khiển, thiết bị đo; (B) vật tư sản xuất theo vụ.\nĐể có báo giá chính xác, anh/chị gọi **{phone}** hoặc nhắn Zalo giúp em nhé." },
+      a: "Chi phí phụ thuộc diện tích, vị trí và cấu hình nhà màng. Kieufarm báo giá theo từng khu đất (áp dụng theo diện tích và điều kiện thực tế của khu đất) gồm: (A) vốn đầu tư ban đầu – nhà màng, hệ thống treo trái, tưới, bộ điều khiển, thiết bị đo; (B) vật tư sản xuất theo vụ.\nĐể có báo giá chính xác, anh/chị gọi **{phone}** hoặc nhắn Zalo giúp em nhé." },
     { k: ["nha mang", "khung", "thi cong", "ha tang"],
       a: "Kieufarm thiết kế và thi công nhà màng sản xuất theo điều kiện thực tế của từng khu đất, kèm hệ thống tưới nhỏ giọt, châm phân và khu phụ trợ. Đội ngũ có kinh nghiệm nhà màng và canh tác công nghệ cao.\nAnh/chị cho em biết diện tích và khu vực để bên em tư vấn phương án phù hợp nhé." },
     { k: ["tuoi", "nho giot", "cham phan", "tu dong"],
@@ -4707,7 +4707,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
     { k: ["quy trinh", "hop tac", "buoc", "bat dau", "dau tu"],
       a: "Quy trình hợp tác gồm 5 bước:\n1. Tiếp nhận nhu cầu (đất, ngân sách, mục tiêu)\n2. Khảo sát thực tế khu đất\n3. Đề xuất phương án và kế hoạch đầu tư\n4. Ký kết và triển khai\n5. Vận hành, đồng hành kỹ thuật và thu mua\nAnh/chị cho em xin diện tích và khu vực dự kiến để bên em tư vấn nhé." },
     { k: ["dien tich", "dat", "hecta", "m2", "1000", "3000"],
-      a: "Phương án của Kieufarm áp dụng cho diện tích từ 3.000 m² trở lên. Anh/chị cho em biết diện tích, khu vực và ngân sách dự kiến để chuyên gia tư vấn cấu hình phù hợp." },
+      a: "Kieufarm đã tiếp nhận và triển khai mô hình từ quy mô 1.000 m²; phương án cụ thể phụ thuộc điều kiện khu đất. Anh/chị cho em biết diện tích, khu vực và ngân sách dự kiến để chuyên gia tư vấn cấu hình phù hợp." },
     { k: ["du an", "thuc te", "khach hang", "vuon", "thu hoach", "san luong"],
       a: "Kieufarm đã triển khai nhà màng dưa lưới tại nhiều địa phương như Bình Thuận, Đắk Lắk, Kiên Giang, Bà Rịa, Trà Vinh, Sóc Trăng… Anh/chị xem mục Dự án tiêu biểu và Hình ảnh thu hoạch thực tế trên trang để tham khảo nhé." },
     { k: ["lien he", "dia chi", "hotline", "so dien thoai", "sdt", "email", "zalo", "o dau"],
@@ -4821,12 +4821,25 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
   function q(sel) { return root.querySelector(sel); }
   var launch = q(".launch"), win = q(".win"), msgs = q(".msgs"),
       chips = q(".chips"), ta = q("textarea"), sendBtn = q(".in button");
-  var history = [], busy = false;
+  var history = [], busy = false, consultConversation = false;
 
-  function add(text, role) {
+  function add(text, role, showConsult) {
     var d = document.createElement("div");
     d.className = "m " + role;
     d.innerHTML = fmt(text);
+    if (role === "bot" && showConsult) {
+      var wrap = document.createElement("div");
+      wrap.style.marginTop = "12px";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "📋 NHẬN TƯ VẤN";
+      btn.style.cssText = "border:0;border-radius:9px;background:#02702B;color:#fff;font:700 13px Arial,sans-serif;padding:11px 16px;cursor:pointer;";
+      btn.addEventListener("click", function () {
+        if (typeof window.openKieufarmConsult === "function") window.openKieufarmConsult();
+      });
+      wrap.appendChild(btn);
+      d.appendChild(wrap);
+    }
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
@@ -4878,6 +4891,8 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
   function ask(text) {
     text = (text || "").trim();
     if (!text || busy) return;
+    var qnorm = norm(text);
+    if (/nha mang|nha luoi|thi cong|lap dat|xay dung|du toan|chi phi dau tu|von dau tu|khu dat|dien tich|dau tu/.test(qnorm)) consultConversation = true;
     busy = true; sendBtn.disabled = true;
     chips.style.display = "none";
     add(text, "user");
@@ -4889,7 +4904,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
       return new Promise(function (res) { setTimeout(function () { res(localAnswer(text)); }, 500); });
     }).then(function (reply) {
       tp.remove();
-      add(reply, "bot");
+      add(reply, "bot", consultConversation);
       history.push({ role: "assistant", content: reply });
       busy = false; sendBtn.disabled = false; ta.focus();
     });
