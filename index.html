@@ -4357,6 +4357,10 @@ if (slideNo) {
         document.getElementById("consultModal").classList.add("open");
         document.body.style.overflow = "hidden";
       }
+      window.openKieufarmConsult = openModal;
+      window.addEventListener("message", function(event) {
+        if (event.data && event.data.type === "KIEUFARM_OPEN_CONSULT") openModal();
+      });
       function closeModal() {
         document.getElementById("consultModal").classList.remove("open");
         document.body.style.overflow = "";
