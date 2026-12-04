@@ -217,20 +217,20 @@ const SITE_PAGE_LIMIT = 4;
 function htmlToText(html) {
   const ent = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " ", "&middot;": "·" };
   return String(html)
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
-    .replace(/<(script|style|noscript|svg|head|iframe|template|nav|footer)[\\s\\S]*?<\\/\\1>/gi, " ")
-    .replace(/<(br|\\/p|\\/div|\\/li|\\/h[1-6]|\\/tr|\\/section|\\/article|\\/td|\\/th)[^>]*>/gi, "\\n")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript|svg|head|iframe|template|nav|footer)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<(br|\/p|\/div|\/li|\/h[1-6]|\/tr|\/section|\/article|\/td|\/th)[^>]*>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&(amp|lt|gt|quot|#39|nbsp|middot);/g, m => ent[m])
-    .split("\\n")
-    .map(l => l.replace(/\\s+/g, " ").trim())
-    .filter((l, i, arr) => l.length > 2 && l !== arr[i - 1] && !/từ 3\\.000 m/i.test(l))
-    .join("\\n");
+    .split("\n")
+    .map(l => l.replace(/\s+/g, " ").trim())
+    .filter((l, i, arr) => l.length > 2 && l !== arr[i - 1] && !/từ 3\.000 m/i.test(l))
+    .join("\n");
 }
 
 function siteQueryScore(query, url) {
   const q = normalizeSearch(query);
-  const slug = normalizeSearch(new URL(url).pathname.replace(/[\\/-]+/g, " "));
+  const slug = normalizeSearch(new URL(url).pathname.replace(/[\/-]+/g, " "));
   const words = q.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
   let score = q.length > 3 && slug.includes(q) ? 50 : 0;
   for (const word of words) if (slug.includes(word)) score += word.length >= 5 ? 8 : 3;
@@ -246,7 +246,7 @@ async function discoverSiteUrls(query) {
       const u = new URL(value, KIEUFARM_BASE);
       if (u.protocol === "https:" && ["kieufarm.vn", "www.kieufarm.vn"].includes(u.hostname)) {
         u.search = ""; u.hash = "";
-        found.add(u.href.replace(/\\/$/, ""));
+        found.add(u.href.replace(/\/$/, ""));
       }
     } catch {}
   };
@@ -256,12 +256,12 @@ async function discoverSiteUrls(query) {
     const res = await fetch(KIEUFARM_BASE + "/sitemap.xml", { headers: { "User-Agent": "KieufarmChatBot/2.0" } });
     if (res.ok) {
       const xml = await res.text();
-      const locs = [...xml.matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)].map(m => m[1].trim());
+      const locs = [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(m => m[1].trim());
       for (const loc of locs.slice(0, 500)) {
-        if (/sitemap/i.test(loc) && /\\.xml(?:$|\\?)/i.test(loc)) {
+        if (/sitemap/i.test(loc) && /\.xml(?:$|\?)/i.test(loc)) {
           try {
             const child = await fetch(loc, { headers: { "User-Agent": "KieufarmChatBot/2.0" } });
-            if (child.ok) for (const m of (await child.text()).matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)) add(m[1].trim());
+            if (child.ok) for (const m of (await child.text()).matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)) add(m[1].trim());
           } catch {}
         } else add(loc);
       }
@@ -281,7 +281,7 @@ async function discoverSiteUrls(query) {
 }
 
 async function getSiteText(env, query) {
-  const configured = (env.SITE_URLS || "").split(",").map(s => s.trim()).filter(u => /^https:\\/\\//.test(u));
+  const configured = (env.SITE_URLS || "").split(",").map(s => s.trim()).filter(u => /^https:\/\//.test(u));
   const urls = configured.length ? configured.slice(0, SITE_PAGE_LIMIT) : await discoverSiteUrls(query || "");
   if (!urls.length) return "";
   const max = Math.min(parseInt(env.SITE_MAX_CHARS, 10) || DEFAULT_SITE_MAX_CHARS, 14000);
@@ -296,10 +296,10 @@ async function getSiteText(env, query) {
       const res = await fetch(url, { headers: { "User-Agent": "KieufarmChatBot/2.0" } });
       if (!res.ok) return "";
       const body = htmlToText(await res.text()).slice(0, 4200);
-      return body ? "NGUỒN: " + url + "\\n" + body : "";
+      return body ? "NGUỒN: " + url + "\n" + body : "";
     } catch (e) { console.error("Không tải được", url, e && e.message); return ""; }
   }));
-  const text = pages.filter(Boolean).join("\\n\\n---\\n\\n").slice(0, max);
+  const text = pages.filter(Boolean).join("\n\n---\n\n").slice(0, max);
   if (cache && text) await cache.put(key, new Response(text, { headers: { "Cache-Control": "max-age=21600" } }));
   return text;
 }
@@ -308,8 +308,8 @@ async function buildSystem(env, productResults, latestQuestion) {
   let site = "";
   try { site = await getSiteText(env, latestQuestion); } catch (e) { console.error("site error", e && e.message); }
   let prompt = SYSTEM;
-  if (site) prompt += "\\n\\nNỘI DUNG ĐỌC TRỰC TIẾP TỪ WEBSITE KIEUFARM (mỗi phần có URL nguồn; ưu tiên trang khớp câu hỏi; không tự bịa số liệu):\\n" + site;
-  prompt += "\\n\\nQUY TẮC TÌM SẢN PHẨM VÀ GỬI LINK: Khi khách hỏi về sản phẩm, vật tư, giống, phân bón, thuốc, hệ thống tưới hoặc trái cây, ưu tiên dữ liệu SẢN PHẨM TÌM ĐƯỢC bên dưới. Nếu có kết quả phù hợp, trả lời tên, giá/tình trạng nếu dữ liệu có ghi và mô tả ngắn đúng nội dung trang; bắt buộc đặt URL đầy đủ của trang sản phẩm ở cuối câu trả lời. Chỉ gửi URL có trong dữ liệu, không tự tạo link. Nếu không có kết quả phù hợp, nói rõ chưa tìm thấy sản phẩm tương ứng trên website và hỏi thêm tên/nhóm hàng; không đoán link, giá hoặc tồn kho. Giá có thể thay đổi, khách nên kiểm tra tại trang sản phẩm. Không lấy giá sản phẩm khác để trả lời.\\n\\nSẢN PHẨM TÌM ĐƯỢC TRÊN WEBSITE KIEUFARM:\\n" + (productResults && productResults.length ? JSON.stringify(productResults) : "Không tìm thấy kết quả phù hợp cho câu hỏi hiện tại.");
+  if (site) prompt += "\n\nNỘI DUNG ĐỌC TRỰC TIẾP TỪ WEBSITE KIEUFARM (mỗi phần có URL nguồn; ưu tiên trang khớp câu hỏi; không tự bịa số liệu):\n" + site;
+  prompt += "\n\nQUY TẮC TÌM SẢN PHẨM VÀ GỬI LINK: Khi khách hỏi về sản phẩm, vật tư, giống, phân bón, thuốc, hệ thống tưới hoặc trái cây, ưu tiên dữ liệu SẢN PHẨM TÌM ĐƯỢC bên dưới. Nếu có kết quả phù hợp, trả lời tên, giá/tình trạng nếu dữ liệu có ghi và mô tả ngắn đúng nội dung trang; bắt buộc đặt URL đầy đủ của trang sản phẩm ở cuối câu trả lời. Chỉ gửi URL có trong dữ liệu, không tự tạo link. Nếu không có kết quả phù hợp, nói rõ chưa tìm thấy sản phẩm tương ứng trên website và hỏi thêm tên/nhóm hàng; không đoán link, giá hoặc tồn kho. Giá có thể thay đổi, khách nên kiểm tra tại trang sản phẩm. Không lấy giá sản phẩm khác để trả lời.\n\nSẢN PHẨM TÌM ĐƯỢC TRÊN WEBSITE KIEUFARM:\n" + (productResults && productResults.length ? JSON.stringify(productResults) : "Không tìm thấy kết quả phù hợp cho câu hỏi hiện tại.");
   return prompt;
 }
 
