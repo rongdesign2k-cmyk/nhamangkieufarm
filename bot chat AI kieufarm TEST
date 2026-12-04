@@ -196,6 +196,39 @@ async function searchKieufarmProducts(query) {
         detail: "Dụng cụ vệ sinh bề mặt màng nhà kính/nhà màng/nhà lưới; đầu chổi xoay 360 độ; xuất xứ Malaysia; quy cách 1 bộ không bao gồm cán; có lựa chọn Đầu chổi và Bộ đế chổi. Giá đang hiển thị trên trang là 2.350.000₫, không tự suy diễn giá riêng cho từng lựa chọn."
       }];
     }
+
+    // Nhận diện trực tiếp nhu cầu mua hạt giống dưa vàng, không phụ thuộc AI viết lại câu hỏi.
+    const seedQuery = normalizeSearch(query);
+    const isYellowMelonSeed = /\b(hat giong|giong|mua hat|mua giong|tim mua)\b/.test(seedQuery)
+      && /(dua vang|dua luoi vang|ruot vang|vo vang)/.test(seedQuery);
+    if (isYellowMelonSeed) {
+      const seedUrls = [
+        "https://kieufarm.vn/hat-giong-dua-luoi-kf25-kieufarm",
+        "https://kieufarm.vn/hat-giong-dua-luoi-kf-v75",
+        "https://kieufarm.vn/hat-giong-dua-luoi-kf-v65",
+        "https://kieufarm.vn/hat-giong-dua-luoi-huynh-long-kieufarm"
+      ];
+      return await Promise.all(seedUrls.map(async url => {
+        try {
+          const res = await fetch(url, { headers: { "User-Agent": "KieufarmAI/1.0" } });
+          if (!res.ok) return { name: url.split("/").pop(), url };
+          const html = await res.text();
+          const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+          const og = html.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']+)/i);
+          const body = htmlToText(html);
+          const price = body.match(/(?:Giá|Price)?\s*[:：]?\s*(\d[\d.,]*\s*₫|Liên hệ)/i);
+          const stock = body.match(/Tình trạng:\s*(Còn hàng|Hết hàng)/i);
+          return {
+            name: plainText(h1 && h1[1] || og && og[1] || url.split("/").pop()),
+            price: price ? price[1].replace(/\s+/g, "") : "",
+            stock: stock ? stock[1] : "",
+            url,
+            detail: body.slice(0, 1200)
+          };
+        } catch { return { name: url.split("/").pop(), url }; }
+      }));
+    }
+
     const catalog = await getProductCatalog();
     const matches = catalog.map(p => ({ ...p, score: scoreProduct(query, p.name) }))
       .filter(p => p.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
