@@ -4249,7 +4249,7 @@ if (slideNo) {
         else startSlideTimer();
       });
       startSlideTimer();
-      window.addEventListener("message", function(event) {\n        if (event.origin !== "https://kieufarm-ai-chat.rongdesign2k.workers.dev") return;\n        if (!event.data || event.data.type !== "KIEUFARM_OPEN_CONSULT" || event.data.source !== "kieufarm-ai") return;\n        openModal();\n      });\n      function openModal() {
+      function openModal() {
         document.getElementById("consultModal").classList.add("open");
         document.body.style.overflow = "hidden";
       }
