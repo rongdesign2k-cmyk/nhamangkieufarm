@@ -313,6 +313,53 @@ async function getSiteText(env, query) {
   return text;
 }
 
+// Dùng AI hiểu ý định và viết lại câu hỏi đời thường thành truy vấn rõ nghĩa trước khi tra cứu.
+async function understandQuestion(env, messages) {
+  const fallback = resolveContextQuery(messages);
+  const recent = (messages || []).slice(-8).map(m => ({
+    role: m.role,
+    content: String(m.content || "").slice(0, 700)
+  }));
+  const models = [env.MODEL, ...DEFAULT_MODELS].filter(Boolean);
+  const instruction = [
+    "Bạn là bộ phân tích câu hỏi cho hệ thống tư vấn Kieufarm.",
+    "Đọc hội thoại và diễn giải đúng ý khách, kể cả câu nói vòng vo, tiếng lóng, ví von, sai chính tả, thiếu dấu hoặc câu hỏi giả định.",
+    "Không trả lời khách. Chỉ tạo truy vấn tìm kiếm ngắn, có nghĩa rõ ràng để tìm thông tin trên website Kieufarm.",
+    "Giữ đúng đối tượng và ngữ cảnh từ các lượt trước nếu câu mới là câu nối tiếp.",
+    "Không tự suy đoán sản phẩm/dịch vụ nếu không có căn cứ. Nếu không xác định được, giữ nguyên câu hỏi theo cách dễ hiểu.",
+    "Trả về DUY NHẤT JSON: {\"intent\":\"product|price|service|technical|investment|procurement|contact|general|unclear\",\"search_query\":\"...\",\"understood_question\":\"...\"}.",
+    "search_query gồm tên gọi chuẩn, từ đồng nghĩa phổ biến và chủ đề liên quan trực tiếp; tối đa 25 từ."
+  ].join("\n");
+  for (const model of models) {
+    try {
+      const out = await env.AI.run(model, {
+        messages: [
+          { role: "system", content: instruction },
+          { role: "user", content: JSON.stringify(recent) }
+        ],
+        max_tokens: 180,
+        temperature: 0.1
+      });
+      const raw = extractReply(out);
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (!match) continue;
+      const data = JSON.parse(match[0]);
+      const query = String(data.search_query || "").trim().slice(0, 300);
+      const understood = String(data.understood_question || "").trim().slice(0, 500);
+      if (query || understood) {
+        return {
+          intent: String(data.intent || "general").slice(0, 30),
+          searchQuery: query || fallback,
+          understoodQuestion: understood || fallback
+        };
+      }
+    } catch (e) {
+      console.error("Question understanding error (" + model + "):", e && e.message);
+    }
+  }
+  return { intent: "general", searchQuery: fallback, understoodQuestion: fallback };
+}
+
 // Với câu hỏi nối tiếp ngắn, dùng chủ đề gần nhất để tra cứu đúng sản phẩm/trang web.
 function resolveContextQuery(messages) {
   const users = (messages || []).filter(m => m && m.role === "user" && typeof m.content === "string");
@@ -329,10 +376,17 @@ function resolveContextQuery(messages) {
   return latest;
 }
 
-async function buildSystem(env, productResults, latestQuestion) {
+async function buildSystem(env, productResults, latestQuestion, questionAnalysis) {
   let site = "";
   try { site = await getSiteText(env, latestQuestion); } catch (e) { console.error("site error", e && e.message); }
   let prompt = SYSTEM;
+  if (questionAnalysis) {
+    prompt += "\\n\\nPHÂN TÍCH Ý ĐỊNH CÂU HỎI (chỉ dùng để hiểu đúng câu khách, không xem là dữ kiện sản phẩm):\\n"
+      + "Ý định: " + questionAnalysis.intent + "\\n"
+      + "Câu hỏi đã diễn giải: " + questionAnalysis.understoodQuestion + "\\n"
+      + "Truy vấn tra cứu: " + questionAnalysis.searchQuery
+      + "\\nHãy trả lời câu hỏi gốc của khách, không trả lời máy móc theo truy vấn tra cứu.";
+  }
   if (site) prompt += "\n\nNỘI DUNG ĐỌC TRỰC TIẾP TỪ WEBSITE KIEUFARM (mỗi phần có URL nguồn; ưu tiên trang khớp câu hỏi; không tự bịa số liệu):\n" + site;
   prompt += "\n\nQUY TẮC TÌM SẢN PHẨM VÀ GỬI LINK: Khi khách hỏi về sản phẩm, vật tư, giống, phân bón, thuốc, hệ thống tưới hoặc trái cây, ưu tiên dữ liệu SẢN PHẨM TÌM ĐƯỢC bên dưới. Nếu có kết quả phù hợp, trả lời tên, giá/tình trạng nếu dữ liệu có ghi và mô tả ngắn đúng nội dung trang; bắt buộc đặt URL đầy đủ của trang sản phẩm ở cuối câu trả lời. Chỉ gửi URL có trong dữ liệu, không tự tạo link. Nếu không có kết quả phù hợp, nói rõ chưa tìm thấy sản phẩm tương ứng trên website và hỏi thêm tên/nhóm hàng; không đoán link, giá hoặc tồn kho. Giá có thể thay đổi, khách nên kiểm tra tại trang sản phẩm. Không lấy giá sản phẩm khác để trả lời.\n\nSẢN PHẨM TÌM ĐƯỢC TRÊN WEBSITE KIEUFARM:\n" + (productResults && productResults.length ? JSON.stringify(productResults) : "Không tìm thấy kết quả phù hợp cho câu hỏi hiện tại.");
   return prompt;
@@ -417,9 +471,10 @@ export default {
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "No user message" }, 400, cors);
 
     const latestQuestion = msgs.filter(m => m.role === "user").slice(-1)[0].content;
-    const contextQuery = resolveContextQuery(msgs);
+    const questionAnalysis = await understandQuestion(env, msgs);
+    const contextQuery = questionAnalysis.searchQuery || resolveContextQuery(msgs);
     const productResults = await searchKieufarmProducts(contextQuery);
-    const system = await buildSystem(env, productResults, contextQuery);
+    const system = await buildSystem(env, productResults, contextQuery, questionAnalysis);
     const models = [env.MODEL, ...DEFAULT_MODELS].filter(Boolean);
     const tried = [];
     for (const model of models) {
