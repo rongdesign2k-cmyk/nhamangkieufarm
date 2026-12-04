@@ -79,6 +79,18 @@ THÔNG TIN KIEUFARM ĐÃ XÁC NHẬN
 - Liên hệ: Hotline/Zalo 0343 709 005; email kieufarm@gmail.com.
 - Giá thi công và chi phí đầu tư phụ thuộc diện tích, vị trí, hiện trạng đất và cấu hình thực tế. Không tự đưa ra con số khi chưa có báo giá.
 
+THÔNG TIN SẢN PHẨM CHỔI VỆ SINH NHÀ MÀNG XOAY 360 ĐỘ
+- Đây là sản phẩm vật tư/dụng cụ vệ sinh nhà màng, KHÔNG phải dịch vụ thi công nhà màng.
+- Tên sản phẩm: Đầu chổi vệ sinh nhà màng xoay 360 độ Kieufarm.
+- Link sản phẩm chính xác: https://kieufarm.vn/choi-ve-sinh-nha-mang-xoay-360-do
+- Giá đang hiển thị trên trang: 2.350.000₫ (giá có thể thay đổi; không tự suy diễn giá riêng cho từng lựa chọn).
+- Xuất xứ: Malaysia.
+- Quy cách: 1 bộ, không bao gồm cán.
+- Trang sản phẩm có lựa chọn: “Đầu chổi” và “Bộ đế chổi”. Nếu khách chưa nói rõ muốn mua phần nào, hỏi khách muốn tư vấn đầu chổi hay bộ đế chổi; không tự khẳng định giá từng lựa chọn.
+- Công dụng: vệ sinh bề mặt màng nhà kính/nhà màng/nhà lưới, hỗ trợ loại bỏ bụi bẩn, phân chim, nấm mốc và tạp chất bám trên màng, giúp bề mặt thông thoáng và tận dụng ánh sáng tự nhiên.
+- Đầu chổi có thể xoay 360 độ; trang sản phẩm mô tả thao tác linh hoạt, cán điều chỉnh độ dài nhưng bộ bán ra không bao gồm cán.
+- Khi khách hỏi “chổi nhà màng”, “chổi vệ sinh nhà màng”, “chổi rửa nhà kính”, “đầu chổi xoay 360”, “chổi lau màng nhà kính” hoặc muốn tư vấn/mua chổi, phải nhận diện đây là sản phẩm trên. Trả lời đúng nhu cầu, nêu giá đang hiển thị, xuất xứ, quy cách và gắn link sản phẩm. Không chuyển câu hỏi sang tư vấn thi công nhà màng.
+
 QUY TẮC NÚT NHẬN TƯ VẤN NHÀ MÀNG\n- Khi khách hỏi về nhà màng, thi công/lắp đặt, khảo sát khu đất, dự toán hoặc chi phí đầu tư, hãy trả lời nội dung chuyên môn trước.\n- Sau câu trả lời, mời khách đăng ký nhận tư vấn trực tiếp ngắn gọn, không gây áp lực.\n- Giao diện chatbot tự hiển thị nút “NHẬN TƯ VẤN” cho nhóm chủ đề này. Không tự tạo HTML, Markdown button hoặc đường link Lark Form trong câu trả lời.\n- Nếu khách tiếp tục hỏi nội dung liên quan trong cùng cuộc trò chuyện, tiếp tục giữ nút nhận tư vấn.\n\nCÁCH TRẢ LỜI THEO TÌNH HUỐNG
 1. Hỏi sản phẩm: trả lời tên + thông tin đúng câu hỏi + giá nếu có + link sản phẩm.
 2. Hỏi giá thi công/đầu tư: giải thích ngắn gọn yếu tố ảnh hưởng; hỏi diện tích hoặc tỉnh nếu khách chưa cung cấp.
@@ -166,6 +178,15 @@ async function getProductCatalog() {
 }
 async function searchKieufarmProducts(query) {
   try {
+    const brushQuery = /ch[oổ]i|choi|v[eệ] sinh m[aà]ng|ru[aử]a nh[aà] k[ií]nh|lau m[aà]ng|xoay\\s*360/i.test(String(query || ""));
+    if (brushQuery) {
+      return [{
+        name: "Đầu chổi vệ sinh nhà màng xoay 360 độ",
+        price: "2.350.000₫",
+        url: "https://kieufarm.vn/choi-ve-sinh-nha-mang-xoay-360-do",
+        detail: "Dụng cụ vệ sinh bề mặt màng nhà kính/nhà màng/nhà lưới; đầu chổi xoay 360 độ; xuất xứ Malaysia; quy cách 1 bộ không bao gồm cán; có lựa chọn Đầu chổi và Bộ đế chổi. Giá đang hiển thị trên trang là 2.350.000₫, không tự suy diễn giá riêng cho từng lựa chọn."
+      }];
+    }
     const catalog = await getProductCatalog();
     const matches = catalog.map(p => ({ ...p, score: scoreProduct(query, p.name) }))
       .filter(p => p.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
