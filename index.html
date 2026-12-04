@@ -4753,7 +4753,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
   var css = "\
 :host{all:initial}\
 *{box-sizing:border-box;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}\
-.launch{position:fixed;right:" + CONFIG.right + "px;bottom:" + CONFIG.bottom + "px;display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:0}\
+.launch{position:fixed;left:" + CONFIG.right + "px;right:auto;bottom:" + CONFIG.bottom + "px;display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:0}\
 .bubble{background:#fff;color:#1d3a29;font-size:13px;font-weight:600;padding:9px 14px;border-radius:18px 18px 4px 18px;box-shadow:0 6px 22px rgba(0,0,0,.16);white-space:nowrap;animation:pop .5s .6s both}\
 .fab{position:relative;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg," + CONFIG.color + ",#014d1e);display:grid;place-items:center;box-shadow:0 8px 24px rgba(2,112,43,.4);transition:transform .2s}\
 .launch:hover .fab{transform:scale(1.06)}\
@@ -4762,7 +4762,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
 .dot{position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#3ddc84;border:2px solid #fff}\
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}\
 @keyframes pop{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}\
-.win{position:fixed;right:" + CONFIG.right + "px;bottom:" + (CONFIG.bottom + 76) + "px;width:380px;height:min(580px,calc(100vh - " + (CONFIG.bottom + 96) + "px));background:#fff;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;transition:.22s ease}\
+.win{position:fixed;left:" + CONFIG.right + "px;right:auto;bottom:" + (CONFIG.bottom + 76) + "px;width:380px;height:min(580px,calc(100vh - " + (CONFIG.bottom + 96) + "px));background:#fff;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom left;transition:.22s ease}\
 .win.open{opacity:1;visibility:visible;transform:none}\
 .head{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff;background:linear-gradient(120deg," + CONFIG.color + ",#014d1e)}\
 .av{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}\
@@ -4793,7 +4793,7 @@ document.querySelectorAll('.marquee-track').forEach(t=>{const html=t.innerHTML,s
 .in button svg{width:19px;height:19px;fill:#fff}\
 .foot{text-align:center;font-size:10.5px;color:#94a39a;padding:0 0 8px;background:#fff}\
 @media(max-width:700px){\
-.launch{right:14px;bottom:" + CONFIG.mobileBottom + "px}.bubble{display:none}.fab{width:56px;height:56px}\
+.launch{left:14px;right:auto;bottom:" + CONFIG.mobileBottom + "px}.bubble{display:none}.fab{width:56px;height:56px}\
 .win{right:8px;left:8px;width:auto;bottom:" + (CONFIG.mobileBottom + 70) + "px;height:min(540px,calc(100vh - " + (CONFIG.mobileBottom + 90) + "px))}}\
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}";
 
