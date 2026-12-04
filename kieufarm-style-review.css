@@ -1,6 +1,5 @@
-
 html{scroll-behavior:smooth}
-/* ===== CHỐNG THEME SAPO ĐÈ MÀU/FONT (đặt đầu để rule của trang vẫn thắng) ===== */
+
 .kf-page.kf-page :is(h1,h2,h3,h4,h5,h6){color:inherit;font-family:inherit;text-transform:none;letter-spacing:normal}
 .kf-page p,.kf-page li,.kf-page span,.kf-page strong,.kf-page small,.kf-page label,.kf-page blockquote{color:inherit;font-family:inherit}
 
@@ -51,7 +50,7 @@ html{scroll-behavior:smooth}
         padding: 112px 0;
       }
       .kf-page .section-head {
-       /* max-width: 720px;*/
+
         margin-bottom: 48px;
       }
       .kf-page .section-head h2 {
@@ -367,7 +366,7 @@ html{scroll-behavior:smooth}
         background: #fff;
       }
       .kf-page .solutions-head {
-       /* display: flex;*/
+
         justify-content: space-between;
         align-items: end;
         gap: 30px;
@@ -820,7 +819,7 @@ html{scroll-behavior:smooth}
       .kf-page footer {
         background: #02702b;
         color: white;
-       /* padding: 65px 0 22px;*/
+
       }
       .kf-page .footer-grid {
         display: grid;
@@ -1133,7 +1132,6 @@ html{scroll-behavior:smooth}
         }
       }
 
-      /* ===== Năng lực sản xuất: khung chuẩn + chuyển động ===== */
       .kf-page .capacity {
         background: #fff;
       }
@@ -1294,7 +1292,7 @@ html{scroll-behavior:smooth}
         height: 190px;
         border: 0;
       }
-      /* ===== logokieufarm ===== */
+
     .kf-page .brand img {
   display: block;
   width: 150px;
@@ -1304,11 +1302,11 @@ html{scroll-behavior:smooth}
 
 .kf-page .footer-brand img {
   display: block;
- /* width: 170px;*/
+
   height: auto;
   object-fit: contain;
 }
-/* ===== Dự án tiêu biểu: 2 hàng ảnh chạy ngang ===== */
+
 .kf-page .marquee{display:flex;flex-direction:column;gap:18px;width:100vw;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .kf-page .marquee-row{overflow:hidden}
 .kf-page .projects{overflow:hidden}
@@ -1328,7 +1326,6 @@ html{scroll-behavior:smooth}
 @media(max-width:700px){.kf-page .m-card{width:270px;height:190px}.kf-page .m-card figcaption b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.kf-page .marquee-row{overflow-x:auto}.kf-page .marquee-track{animation:none}}
 
-/* ===== Đánh giá khách hàng: ảnh người nhận xét ===== */
 .kf-page .review-author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid #e4e9e3}
 .kf-page .avatar{position:relative;flex:0 0 auto;width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--green);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
 .kf-page .avatar:before{content:attr(data-initials);position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:18px;letter-spacing:.02em}
@@ -1337,7 +1334,6 @@ html{scroll-behavior:smooth}
 .kf-page .review-name b{font-size:16px;line-height:1.3}
 .kf-page .review-name small{margin-top:2px}
 
-/* ===== Nút nổi: Gọi ngay + Zalo OA ===== */
 .kf-page .float-cta{align-items:flex-end;gap:12px}
 .kf-page .fab{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:40px;color:#fff;box-shadow:0 10px 28px #0003;transition:transform .25s,box-shadow .25s}
 .kf-page .fab:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0004}
@@ -1362,10 +1358,6 @@ html{scroll-behavior:smooth}
   .kf-page .fab-zalo .fab-icon{border:0}
 }
 @media(prefers-reduced-motion:reduce){.kf-page .fab-call .fab-icon svg,.kf-page .fab-call .fab-icon:before,.kf-page .fab-call .fab-icon:after{animation:none}.kf-page .fab-call .fab-icon:before,.kf-page .fab-call .fab-icon:after{display:none}}
-/* =========================================
-   KIEUFARM INVESTMENT REPORT
-   CSS ĐỘC LẬP - KHÔNG ẢNH HƯỞNG THEME
-========================================= */
 
 #kf-investment-report {
   --kf-green: #02702b;
@@ -1468,8 +1460,6 @@ color: #02702b;
   margin: 0;
 }
 
-/* TABLE */
-
 #kf-investment-report .kf-ir-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1552,7 +1542,6 @@ margin-bottom: 0;
   text-align: left;
 }
 
-/* BẢNG DỰ TOÁN 2 CỘT */
 #kf-investment-report .kf-ir-budget-table {
   min-width: 0;
   table-layout: fixed;
@@ -1584,8 +1573,6 @@ text-align: center;
     padding: 12px 9px;
   }
 }
-
-/* COLLAPSE VẬT TƯ */
 
 #kf-investment-report .kf-ir-extra {
   display: none;
@@ -1633,8 +1620,6 @@ text-align: center;
 #kf-investment-report .kf-ir-toggle[aria-expanded="true"] .kf-ir-chevron {
   transform: rotate(180deg);
 }
-
-/* TOTAL VỐN */
 
 #kf-investment-report .kf-ir-total {
   position: sticky;
@@ -1715,8 +1700,6 @@ text-align: center;
   white-space: nowrap;
 }
 
-/* SẢN LƯỢNG */
-
 #kf-investment-report .kf-ir-yield {
   margin-top: 18px;
 }
@@ -1781,7 +1764,6 @@ text-align: center;
     line-height: 1.4;
   }
 }
-/* TÀI CHÍNH */
 
 #kf-investment-report .kf-ir-finance {
   margin-bottom: 0;
@@ -1792,7 +1774,7 @@ text-align: center;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
 }
-/* Căn giữa nội dung 3 box Hiệu quả tài chính */
+
 #kf-investment-report .kf-ir-finance-card {
   display: flex;
   flex-direction: column;
@@ -1884,8 +1866,6 @@ text-align: center;
   color: #FFFFFF;
 }
 
-/* FOOTER */
-
 #kf-investment-report .kf-ir-footer {
   padding-top: 25px;
   text-align: center;
@@ -1903,8 +1883,6 @@ text-align: center;
   font-size: 11px;
   margin: 6px 0 0;
 }
-
-/* ANIMATION */
 
 @keyframes kfIrFade {
   from {
@@ -1927,8 +1905,6 @@ text-align: center;
     transform: translateY(0);
   }
 }
-
-/* TABLET */
 
 @media (max-width: 768px) {
   #kf-investment-report {
@@ -1983,8 +1959,6 @@ text-align: center;
     padding: 16px 12px;
   }
 }
-
-/* MOBILE */
 
 @media (max-width: 480px) {
   #kf-investment-report {
@@ -2103,7 +2077,6 @@ text-align: center;
   }
 }
 
-/* FIX: KHÔI PHỤC HIỂN THỊ TOÀN BỘ */
 #kf-investment-report .kf-ir-heading,
 #kf-investment-report .kf-ir-block,
 #kf-investment-report .kf-ir-footer,
@@ -2118,7 +2091,6 @@ text-align: center;
     transform: none !important;
 }
 
-/* Giữ hiệu ứng tương tác */
 #kf-investment-report .kf-ir-finance-card {
     transition: box-shadow .3s ease, background .3s ease !important;
 }
@@ -2136,8 +2108,6 @@ text-align: center;
     transform: scale(1.12) rotate(-5deg);
 }
 
-/* KIEUFARM - MOTION FIX */
-
 #kf-investment-report .kf-ir-heading,
 #kf-investment-report .kf-ir-section-title,
 #kf-investment-report .kf-ir-table-wrap,
@@ -2148,7 +2118,6 @@ text-align: center;
   transform: none;
 }
 
-/* Trạng thái chờ */
 #kf-investment-report .kf-motion-item {
   opacity: 0;
   transform: translateY(22px);
@@ -2157,23 +2126,19 @@ text-align: center;
     transform .7s cubic-bezier(.22,1,.36,1);
 }
 
-/* Khi vào vùng nhìn thấy */
 #kf-investment-report .kf-motion-item.kf-motion-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Bảng xuất hiện mềm */
 #kf-investment-report .kf-ir-table-wrap.kf-motion-item {
   transition-delay: 100ms;
 }
 
-/* Thanh tổng đầu tư */
 #kf-investment-report .kf-ir-total.kf-motion-item {
   transition-delay: 160ms;
 }
 
-/* Ba thẻ tài chính */
 #kf-investment-report .kf-ir-finance-card:nth-child(2) {
   transition-delay: 100ms;
 }
@@ -2182,7 +2147,6 @@ text-align: center;
   transition-delay: 200ms;
 }
 
-/* Tương thích giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
   #kf-investment-report .kf-motion-item {
     opacity: 1 !important;
@@ -2191,11 +2155,6 @@ text-align: center;
   }
 }
 
-/* =========================================
-   KIEUFARM - TĂNG CỠ CHỮ TOÀN BỘ BẢNG ĐẦU TƯ
-========================================= */
-
-/* Tiêu đề và mô tả chính */
 #kf-investment-report .kf-ir-eyebrow {
   font-size: 12px;
 }
@@ -2205,7 +2164,6 @@ text-align: center;
   line-height: 1.65;
 }
 
-/* Tiêu đề từng hạng mục */
 #kf-investment-report .kf-ir-section-title h3 {
   font-size: 21px;
 }
@@ -2214,7 +2172,6 @@ text-align: center;
   font-size: 14px;
 }
 
-/* Bảng dự toán và sản lượng */
 #kf-investment-report .kf-ir-table {
   font-size: 14px;
 }
@@ -2235,12 +2192,10 @@ text-align: center;
   font-size: 12px;
 }
 
-/* Nút xem thêm hạng mục */
 #kf-investment-report .kf-ir-toggle {
   font-size: 13px;
 }
 
-/* Tổng vốn đầu tư */
 #kf-investment-report .kf-ir-total-heading span {
   font-size: 14px;
 }
@@ -2253,12 +2208,10 @@ text-align: center;
   font-size: 12px;
 }
 
-/* Nhãn diện tích */
 #kf-investment-report .kf-ir-scale {
   font-size: 12px;
 }
 
-/* Hiệu quả tài chính */
 #kf-investment-report .kf-ir-finance-card > span {
   font-size: 12px;
 }
@@ -2271,7 +2224,6 @@ text-align: center;
   font-size: 13px;
 }
 
-/* Chân phần báo cáo */
 #kf-investment-report .kf-ir-footer span {
   font-size: 13px;
 }
@@ -2280,7 +2232,6 @@ text-align: center;
   font-size: 12px;
 }
 
-/* Tối ưu điện thoại */
 @media (max-width: 600px) {
   #kf-investment-report .kf-ir-heading p {
     font-size: 14px;
@@ -2308,8 +2259,6 @@ text-align: center;
   }
 }
 
-
-/* ===== HERO: chuyển ảnh + nội dung đồng bộ, có nhịp điệu ===== */
 .kf-page .slide {
   will-change: opacity, transform, clip-path;
   clip-path: inset(0);
@@ -2383,7 +2332,6 @@ text-align: center;
 .kf-page .slide-dots button.active { width: 56px; opacity: 1; }
 .kf-page .slide-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 
-/* ===== LIÊN HỆ NỔI: hai nút đồng kích thước, icon rõ ràng ===== */
 .kf-page .float-cta { align-items: flex-end; gap: 11px; }
 .kf-page .float-cta .fab {
   width: 224px;
@@ -2445,7 +2393,6 @@ text-align: center;
 .kf-page .fab-call:hover { background: #bd1f1f; }
 .kf-page .fab-zalo:hover { background: #0057d9; }
 
-/* ===== FOOTER: fanpage Kieufarm ===== */
 .kf-page .footer-connect { min-width: 0; }
 .kf-page .footer-fb-wrap {
   width: 100%;
@@ -2512,9 +2459,6 @@ text-align: center;
   .kf-page .fab-call .fab-icon::after { display: none; }
 }
 
-
-
-/* ===== FOOTER: cân lại bố cục sau khi bỏ cột liên hệ ===== */
 .kf-page .footer-grid {
   grid-template-columns: minmax(0, 1.15fr) minmax(150px, .65fr) minmax(0, 1.2fr);
   gap: clamp(24px, 3.5vw, 46px);
@@ -2609,7 +2553,6 @@ text-align: center;
   transition: box-shadow .35s ease, transform .35s ease;
 }
 
-/* Dải nhấn màu thương hiệu */
 .kf-page .formbox-lark::before {
   content: "";
   position: absolute;
@@ -2650,7 +2593,7 @@ text-align: center;
     height: 720px;
   }
 }
-/* CUSTOM SCROLLBAR */
+
 .kf-page {
   scrollbar-width: thin;
   scrollbar-color: #4b956b #edf2ed;
@@ -2678,7 +2621,6 @@ text-align: center;
   background: transparent;
 }
 
-/* ===== KIEUFARM CONSULTATION POPUP ===== */
 .kf-page .modal {
   position: fixed;
   inset: 0;
@@ -2712,7 +2654,6 @@ text-align: center;
   animation: modalSlideUp .4s cubic-bezier(.2,.8,.2,1) both;
 }
 
-/* Dải màu thương hiệu */
 .kf-page .modal-card::before {
   content: "";
   position: absolute;
@@ -2728,7 +2669,6 @@ text-align: center;
   );
 }
 
-/* NÚT ĐÓNG X */
 .kf-page .modal-close {
   position: absolute;
   top: 18px;
@@ -2781,7 +2721,6 @@ text-align: center;
   line-height: 1.7;
 }
 
-/* Trường nhập liệu */
 .kf-page .modal-card .field label {
   display: block;
   margin-bottom: 8px;
@@ -2814,7 +2753,6 @@ text-align: center;
   box-shadow: 0 0 0 3px rgba(87, 149, 104, .12);
 }
 
-/* Nút gửi */
 .kf-page .modal-card button[type="submit"] {
   border-radius: 10px;
   font-weight: 700;
@@ -2860,7 +2798,6 @@ text-align: center;
   }
 }
 
-/* Kieufarm - Hiệu ứng đánh máy tiêu đề */
 .kf-page #kf-typewriter {
     display: block;
 }
@@ -2881,7 +2818,7 @@ text-align: center;
         opacity: 0;
     }
 }
-/* ===== HIỆU ỨNG ĐÁNH MÁY TIÊU ĐỀ ===== */
+
 .kf-page .kf-typewriter {
     display: block;
 }
@@ -2902,7 +2839,7 @@ text-align: center;
         opacity: 0;
     }
 }
-/* FIX TRÀN NỘI DUNG HERO TRÊN MOBILE */
+
 @media (max-width: 700px) {
   .kf-page .hero,
   .kf-page .hero-inner,
@@ -2947,14 +2884,12 @@ text-align: center;
   }
 }
 
-/* HIỆU ỨNG SÓNG NƯỚC - NÚT NHẬN TƯ VẤN */
 .kf-page .hero-ctas button.btn.outline {
   position: relative;
   isolation: isolate;
   animation: consultFloat 2.8s ease-in-out infinite;
 }
 
-/* Vòng sóng lan tỏa */
 .kf-page .hero-ctas button.btn.outline::before {
   content: "";
   position: absolute;
@@ -2980,7 +2915,7 @@ text-align: center;
     opacity: 0;
   }
 }
-/* ĐƯA NHÃN HẠ TẦNG - CHUYÊN MÔN LÊN ĐẦU ẢNH */
+
 .kf-page .solution-content {
   inset: 0 !important;
   display: flex;
@@ -3000,7 +2935,7 @@ text-align: center;
   letter-spacing: 1px;
   box-shadow: 0 3px 12px rgba(0,0,0,.2);
 }
-/* THU GỌN CHỮ TRÊN ẢNH - MỘT HỆ SINH THÁI */
+
 .kf-page .solution-content {
   padding: 18px;
 }
@@ -3024,7 +2959,7 @@ text-align: center;
 .kf-page .solution-tag {
   display: none;
 }
-/* CHẾ ĐỘ CHỈ HIỂN THỊ SLIDE TRANG CHÍNH */
+
 .kf-page .hero.hero-main-only .slide:not(:first-child) {
   display: none !important;
 }
@@ -3033,13 +2968,13 @@ text-align: center;
 .kf-page .hero.hero-main-only .hero-index {
   display: none !important;
 }
-/* ===== MÀU CHỮ HERO (chỉnh màu ở đây) ===== */
-.kf-page .hero .hero-kicker { color: #e4ca8e !important; opacity: 1; }  /* dòng nhỏ phía trên */
-.kf-page .hero h1 { color: #ffffff !important; }                         /* tiêu đề lớn */
-.kf-page .hero h1 em { color: #d9c17f !important; }                      /* chữ nhấn (vàng) */
-.kf-page .hero p { color: #ffffff !important; }                          /* đoạn mô tả */
+
+.kf-page .hero .hero-kicker { color: #e4ca8e !important; opacity: 1; }
+.kf-page .hero h1 { color: #ffffff !important; }
+.kf-page .hero h1 em { color: #d9c17f !important; }
+.kf-page .hero p { color: #ffffff !important; }
 .kf-page .hero-copy { opacity: 1; }
-/* CĂN GIỮA NÚT CUỘN XUỐNG */
+
 .kf-page .hero-bottom .scroll-note {
   position: absolute;
   left: 50%;
@@ -3047,7 +2982,7 @@ text-align: center;
   white-space: nowrap;
   text-align: center;
 }
-/* KIEUFARM HARVEST GALLERY */
+
 #kf-harvest-gallery {
   --hg-green: #004D34;
   --hg-accent: #02702B;
@@ -3286,32 +3221,27 @@ width: 100vw;
   #kf-harvest-gallery .kf-hg-photo img {
     transition: none;
   }
-}/* ĐỒNG BỘ MÀU CHỮ TRÊN NỀN XANH */
+}
 #kf-harvest-gallery {
   background: #02702B;
 }
 
-/* Tiêu đề chính */
 #kf-harvest-gallery .kf-hg-heading h2 {
   color: #FFFFFF;
 }
 
-/* Dòng giới thiệu */
 #kf-harvest-gallery .kf-hg-heading p {
   color: rgba(255,255,255,.85);
 }
 
-/* Eyebrow */
 #kf-harvest-gallery .kf-hg-eyebrow {
   color: #F1D99B;
 }
 
-/* Đường nhấn */
 #kf-harvest-gallery .kf-hg-line {
   background: #F1D99B;
 }
 
-/* Chữ trong các thẻ ảnh */
 #kf-harvest-gallery .kf-hg-caption h3 {
   color: #004D34;
 }
@@ -3324,13 +3254,11 @@ width: 100vw;
   color: #68766D;
 }
 
-/* Số thứ tự ảnh */
 #kf-harvest-gallery .kf-hg-number {
   color: #004D34;
   background: #FFFFFF;
 }
 
-/* Dòng xác nhận cuối section */
 #kf-harvest-gallery .kf-hg-footer {
   color: #FFFFFF;
 }
@@ -3338,13 +3266,12 @@ width: 100vw;
 #kf-harvest-gallery .kf-hg-footer-icon {
   color: #004D34;
   background: #FFFFFF;
-}/* BỎ BO GÓC DƯỚI KHI BẢNG ĐANG THU GỌN */
+}
 #kf-investment-report .kf-ir-table-wrap:has(#kf-ir-extra:not(.kf-ir-open)) {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-/* THANH CUỘN TOÀN WEBSITE */
 ::-webkit-scrollbar {
   width: 14px !important;
   height: 14px !important;
