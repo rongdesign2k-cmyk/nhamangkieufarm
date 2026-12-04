@@ -461,7 +461,7 @@ function resolveContextQuery(messages) {
   return latest;
 }
 
-async function buildSystem(env, productResults, latestQuestion, questionAnalysis) {
+async async function buildSystem(env, productResults, latestQuestion, questionAnalysis) {
   let site = "";
   try { site = await getSiteText(env, latestQuestion); } catch (e) { console.error("site error", e && e.message); }
   let prompt = SYSTEM;
