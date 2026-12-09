@@ -714,6 +714,51 @@ html{scroll-behavior:smooth}
         margin-left: 8px;
       }
 /* ==========================================================
+   08B. THƯ VIỆN THU HOẠCH TẠI VƯỜN
+   ========================================================== */
+      .kf-page .harvest-proof {
+        background: #f7f9f6;
+      }
+      .kf-page .harvest-proof-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px 18px;
+      }
+      .kf-page .harvest-proof-card {
+        min-width: 0;
+        text-align: center;
+      }
+      .kf-page .harvest-proof-photo {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: #e8eee8;
+        border-radius: 8px;
+      }
+      .kf-page .harvest-proof-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .45s ease;
+      }
+      .kf-page .harvest-proof-card:hover .harvest-proof-photo img {
+        transform: scale(1.045);
+      }
+      .kf-page .harvest-proof-caption {
+        margin: 12px 0 0;
+        color: var(--green);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.55;
+      }
+      .kf-page .harvest-proof-caption span {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+/* ==========================================================
    09. ĐÁNH GIÁ KHÁCH HÀNG
    ========================================================== */
       .kf-page .testimonials {
@@ -1031,6 +1076,10 @@ html{scroll-behavior:smooth}
         .kf-page .solutions-grid {
           grid-template-columns: repeat(2, 1fr);
         }
+        .kf-page .harvest-proof-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 14px;
+        }
         .kf-page .review-grid {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -1143,6 +1192,10 @@ html{scroll-behavior:smooth}
         }
         .kf-page .project-info h3 {
           font-size: 30px;
+        }
+        .kf-page .harvest-proof-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px 12px;
         }
         .kf-page .review-grid {
           grid-template-columns: 1fr;
@@ -4253,6 +4306,66 @@ html {
           <p class="marquee-link">
             <a href="https://kieufarm.vn/du-an-noi-bat" target="_blank">Xem chi tiết thông tin dự án của Kieufarm ↗</a>
           </p>
+        </div>
+      </section>
+      <!-- ===== 8B. HÌNH ẢNH THU HOẠCH TẠI VƯỜN ===== -->
+      <section class="section harvest-proof" id="harvest-proof">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="eyebrow">THU HOẠCH THỰC TẾ</div>
+            <h2>Thành quả từ những mùa vụ tại vườn.</h2>
+            <p>Hình ảnh thu hoạch dưa lưới thực tế tại các trang trại đồng hành cùng Kieufarm.</p>
+          </div>
+          <div class="harvest-proof-grid">
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_01_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh A" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh A<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_02_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh B" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh B<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_03_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh C" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh C<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_04_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh D" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh D<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_05_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh E" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh E<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_06_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh F" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh F<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_07_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh G" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh G<span>Tỉnh B</span></p>
+            </article>
+            <article class="harvest-proof-card reveal">
+              <div class="harvest-proof-photo">
+                <img src="DAN_LINK_ANH_THU_HOACH_08_VAO_DAY" alt="Thu hoạch dưa lưới tại vườn anh H" loading="lazy">
+              </div>
+              <p class="harvest-proof-caption">Thu hoạch dưa lưới vườn anh H<span>Tỉnh B</span></p>
+            </article>
+          </div>
         </div>
       </section>
       <!-- ===== 9. ĐÁNH GIÁ KHÁCH HÀNG ===== -->
